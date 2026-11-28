@@ -20,6 +20,8 @@ Doğal afetler, mağara veya kapalı alanda mahsur kalma, ormanda veya açık de
 
 Ormanda kaybolma rehberi acil hatla iletişimi ve konum paylaşımını, telefon pilini korumayı ve görünür sinyal vermeyi kapsar. Bilinmeyen yabani bitki/mantar yenmemesi; ıslak ot yakarak duman çıkarılmaması ve ateşin yalnızca izinli, gerçekten güvenli koşullarda sınırlandırılması özellikle belirtilir.
 
+Mağara, orman, açık deniz, aşırı sıcak/soğuk, kaza, dağ ve izolasyon kartlarında acil hattı/konumu bildirme, kurtarıcılarla iletişim, bulunduğun yerin tehlikesini değerlendirme, pil ve enerjiyi koruma, sinyal verme ve tehlikeli kurtarma girişimlerinden kaçınma adımları ilgili senaryoya göre genişletilmiştir. Mağara yönergeleri ayrıca alev kullanmama ve su/ hava/ kaya değişikliklerini bildirmeyi vurgular.
+
 Enkaz düdüğünde “Sesli imdat + SOS” modu, seçili dilde kısa yardım çağrısını cihazın konuşma senteziyle aralıklı olarak okurken SOS tonunu da çalar. Bu özellik tarayıcı ve cihazda ilgili dilin ses desteğinin bulunmasına bağlıdır; bazı cihazlarda konuşma sentezi çevrimdışı çalışmayabilir veya cihazın konuşma motoru çevrimiçi hizmet kullanabilir. Site ses kaydetmez; destek yoksa SOS tonu çalışmaya devam eder.
 
 Alarm, enkaz düdüğü ve CPR ritmi için 0–200% uygulama ses seviyesi ayarı vardır ve tercih cihazda saklanır. Tarayıcı ve işletim sistemi ses sınırları uygulamanın kontrolü dışındadır; gerektiğinde cihazın medya sesini de yükselt. Yüksek ses ve kulaklık kullanımı işitmeye zarar verebilir.

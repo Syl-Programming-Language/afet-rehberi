@@ -173,6 +173,13 @@ global.window = {
         checks = r"""
 const byId = id => document.getElementById(id);
 assert.ok(byId("cards").children.length >= 25, "all response modules render");
+byId("search").value = "mağara";
+byId("search").listeners.input({target:byId("search")});
+const caveText = byId("cards").children[0].children.at(-1).textContent;
+assert.match(caveText, /Son bilinen giriş\/rota/);
+assert.match(caveText, /kaya hareketini/);
+byId("search").value = "";
+byId("search").listeners.input({target:byId("search")});
 byId("audio-volume").value = "200";
 byId("audio-volume").listeners.input({target:byId("audio-volume")});
 assert.equal(byId("audio-volume-value").textContent, "200%",
@@ -246,6 +253,18 @@ assert.match(byId("cards").children[0].children[1].textContent, /Bomba/);
         self.assertIn("Ormanda kaybolma", self.html)
         self.assertIn("Açık denizde veya sucul ortamda kaybolma", self.html)
         self.assertIn("Depresyon, panik veya ağır stres", self.html)
+        followups = self.html.split("const survivalFollowups = {", 1)[1].split(
+            "\n    const caveFollowups", 1
+        )[0]
+        cave_followups = self.html.split("const caveFollowups = {", 1)[1].split(
+            "\n    const riskLabelKeys", 1
+        )[0]
+        for language in LANGUAGES:
+            with self.subTest(survival_language=language):
+                self.assertRegex(followups, rf"(?m)^\s+{language}:")
+                self.assertRegex(cave_followups, rf"(?m)^\s+{language}:")
+        self.assertIn("survivalFollowups[lang]", self.html)
+        self.assertIn("caveFollowups[lang]", self.html)
         forest_guidance = (
             "GPS/harita konumunu", "stay on the line", "لا تحرق العشب الرطب",
             "No quemes hierba mojada", "Não queime grama molhada",

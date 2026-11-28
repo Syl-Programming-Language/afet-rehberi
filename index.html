@@ -417,6 +417,30 @@
         ["safety","事故や喪失後のショック","座ってゆっくり呼吸し、自分を責めません。安全に出来事を記録し支援を求めます。激しい出血、呼吸困難、意識消失では緊急通報します。",1]
       ]
     };
+    const survivalFollowups = {
+      tr:"Mümkünse yerel acil hattı ara; kesin konumu, kişi sayısını, yaralanmaları ve çevredeki tehlikeleri bildir. Görevli hatta kalmanı isterse kapatma. Bulunduğun yer doğrudan tehlikeli değilse kurtarıcıların aradığı noktada kal; telefon pilini koru, kısa aralıklarla sinyal verip yanıtı dinle. Tehlikeli kurtarma girişimi yapma.",
+      en:"If possible, call local emergency services and report your exact location, group size, injuries and nearby hazards. Stay on the line if asked. Unless your spot is immediately dangerous, remain where rescuers expect you; conserve phone battery, signal briefly and listen for a reply. Do not attempt a hazardous rescue.",
+      ar:"إن أمكن اتصل بالطوارئ المحلية وأبلغ عن موقعك الدقيق وعدد الأشخاص والإصابات والمخاطر القريبة. ابقَ على الخط إذا طُلب منك ذلك. ما لم يكن المكان خطراً فورياً، ابقَ حيث يتوقعك المنقذون؛ وفّر بطارية الهاتف وأرسل إشارات قصيرة ثم استمع. لا تحاول إنقاذاً خطراً.",
+      es:"Si puedes, llama a emergencias locales e indica ubicación exacta, número de personas, lesiones y peligros cercanos. Sigue en línea si te lo piden. Salvo peligro inmediato en el lugar, quédate donde te esperan los rescatistas; ahorra batería, haz señales breves y escucha. No intentes un rescate peligroso.",
+      pt:"Se possível, ligue para a emergência local e informe localização exata, número de pessoas, ferimentos e perigos próximos. Permaneça na linha se pedirem. A menos que o local ofereça perigo imediato, fique onde os socorristas esperam; economize bateria, faça sinais curtos e escute. Não tente um resgate perigoso.",
+      ru:"Если возможно, позвоните в местную экстренную службу и сообщите точное место, число людей, травмы и опасности рядом. Оставайтесь на линии по просьбе диспетчера. Если месту не угрожает непосредственная опасность, оставайтесь там, где вас ищут; берегите заряд, подавайте короткие сигналы и слушайте ответ. Не предпринимайте опасное спасение.",
+      zh:"如能联系，请拨打当地急救电话，说明准确位置、人数、伤情和周围危险；接线员要求时保持通话。除非所在地有紧迫危险，否则留在救援人员预计的位置；节省手机电量，短暂发出信号后停下聆听。不要进行危险的自行救援。",
+      de:"Wenn möglich, örtlichen Notruf wählen und genauen Standort, Personenzahl, Verletzungen und Gefahren melden. Auf Wunsch in der Leitung bleiben. Sofern der Ort nicht unmittelbar gefährlich ist, dort bleiben, wo Helfer Sie erwarten; Akku sparen, kurz signalisieren und auf Antwort hören. Keine gefährliche Rettung versuchen.",
+      fr:"Si possible, appelez les secours locaux et indiquez votre position exacte, le nombre de personnes, les blessures et les dangers proches. Restez en ligne si on vous le demande. Sauf danger immédiat sur place, restez là où les secours vous cherchent ; économisez la batterie, faites de brefs signaux puis écoutez. Ne tentez pas de sauvetage dangereux.",
+      ja:"可能なら地域の緊急窓口へ連絡し、正確な位置、人数、けが、周囲の危険を伝えます。求められたら通話を続けます。現在地に差し迫った危険がなければ救助隊が予測する場所に留まり、携帯の電池を節約し、短い合図の後に返答を聞きます。危険な救助を試みません。"
+    };
+    const caveFollowups = {
+      tr:" Mağarada alev kullanma; su yükselmesi, hava değişimi veya kaya hareketini fark edersen güvenliyse bildir. Son bilinen giriş/rota ve saat bilgisini paylaş; yalnızca yakınında açık bir tehlike varsa bilinen güvenli noktaya geç.",
+      en:" In a cave: do not use flames. Report rising water, air changes or moving rock if noticed. Share the last known entrance/route and time; move only to a known safe nearby spot if there is an immediate hazard.",
+      ar:" في الكهف: لا تستخدم اللهب. أبلغ عن ارتفاع الماء أو تغير الهواء أو تحرك الصخور. أرسل آخر مدخل أو مسار معروف والوقت؛ لا تنتقل إلا إلى مكان آمن قريب تعرفه إذا ظهر خطر مباشر.",
+      es:" En una cueva: no uses llamas. Informa si sube el agua, cambia el aire o se mueven rocas. Comparte la última entrada/ruta conocida y la hora; muévete solo a un punto cercano conocido y seguro ante peligro inmediato.",
+      pt:" Em uma caverna: não use chamas. Informe aumento da água, mudança no ar ou pedras se movendo. Compartilhe a última entrada/rota conhecida e o horário; só vá a um ponto próximo e conhecido como seguro diante de perigo imediato.",
+      ru:" В пещере: не используйте открытый огонь. Сообщите о подъёме воды, изменении воздуха или движении камней. Передайте сведения о последнем известном входе/маршруте и времени; перемещайтесь только в известное безопасное место рядом при непосредственной угрозе.",
+      zh:" 洞穴内不要使用明火。发现水位上涨、空气变化或岩石移动时及时报告。告知最后已知入口/路线和时间；只有面临紧迫危险时，才移至附近明确安全的位置。",
+      de:" In einer Höhle keine offene Flamme nutzen. Steigendes Wasser, veränderte Luft oder bewegte Felsen melden. Letzten bekannten Eingang/Weg und Zeitpunkt mitteilen; bei unmittelbarer Gefahr nur zu einem bekannten sicheren Ort in der Nähe wechseln.",
+      fr:" Dans une grotte : n’utilisez pas de flamme. Signalez une montée des eaux, un changement d’air ou des rochers qui bougent. Indiquez la dernière entrée/route connue et l’heure ; ne gagnez un endroit proche et connu comme sûr qu’en cas de danger immédiat.",
+      ja:" 洞窟では火を使いません。水位上昇、空気の変化、岩の動きに気づいたら伝えます。最後に確認した入口・経路と時刻を共有し、差し迫った危険がある場合のみ近くの安全と分かる場所へ移動します。"
+    };
     const riskLabelKeys = riskLabels;
     const flashLimits = {
       tr:"Ekranda SOS ışık dizisi gösterir. Tarayıcı ekran parlaklığını değiştiremez; gerekirse cihaz parlaklığını kendin artır. Yanıp sönme ışığa duyarlı kişiler için risk oluşturabilir. Durdurmak için düğmeye bas.",
@@ -467,7 +491,11 @@
         title, detail, text, diagram, group: index < 4 ? "hazards" : "medical",
         ageSensitive: index === 4 || index === 6
       })).concat(crisisCards[lang].map(([group, title, text]) => ({group, title, detail:"", text, diagram:false, ageSensitive:false, risk:null})))
-        .concat((survivalCards[lang] || []).map(([group, title, text, risk]) => ({group, title, detail:"", text, diagram:false, ageSensitive:false, risk})));
+        .concat((survivalCards[lang] || []).map(([group, title, text, risk], index) => ({
+          group, title, detail:"",
+          text: group !== "hazards" || index === 1 ? text : `${text} ${survivalFollowups[lang]}${index === 0 ? caveFollowups[lang] : ""}`,
+          diagram:false, ageSensitive:false, risk
+        })));
       const matches = cards.filter(card => {
         const content = `${card.title} ${card.detail} ${card.text} ${labels.categories[categoryKeys.indexOf(card.group)]}`.toLocaleLowerCase(lang);
         return (categoryFilter === 0 || card.group === categoryKeys[categoryFilter])

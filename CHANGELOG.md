@@ -25,3 +25,4 @@
 - Added multilingual spoken rescue calls alongside the SOS whistle, using the device's speech synthesis when available.
 - Added a persistent 0–200% app volume control for alarms, the rescue whistle, and CPR pacing sounds.
 - Expanded lost-in-forest advice with emergency-call continuity, phone power conservation, safer signals, fire limits, and wild-food cautions in all 10 languages.
+- Expanded cave and other survival cards in all 10 languages with location reporting, rescue communication, hazard checks, energy conservation, and safer signaling.
