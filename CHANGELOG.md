@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Added kidnapping/unlawful detention, sexual assault/sexual extortion, stalking/persistent threat, and digital evidence-safety guidance in 10 languages.
 - Added the public-service manifesto, local-only privacy details, and an explicit browser speech-recognition privacy notice.
 - Added opt-in voice search, five age-group filters, and topic tabs for hazards, conflict, personal safety, and first aid.
 - Added six translated safety modules in all 10 languages, including civilian shelter guidance, digital extortion response, poisoning, and hypothermia.

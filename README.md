@@ -16,7 +16,7 @@ Afet Rehberi, OLED siyahı temalı ve harici font, kütüphane, CSS, JavaScript 
 
 Türkçe, İngilizce, Arapça (RTL), İspanyolca, Portekizce, Rusça, Çince, Almanca, Fransızca ve Japonca arayüz ve rehber içerikleri bulunur. Arama; konu kategorileri ve yaş grubu filtreleriyle kullanılabilir. Destekleyen tarayıcılarda mikrofonla arama, yalnızca kullanıcı düğmeye dokunduğunda başlar.
 
-Doğal afetler, çatışma ve patlama sırasında sivil korunma, kişisel güvenlik ve dijital tehditler, temel ilk yardım; SOS ses/ekran sinyali, CPR ritim sayacı, nefes egzersizi ve yerel afet çantası listesi yer alır. Mikrofonla konuşma tanıma tarayıcı hizmetince cihaz dışında işlenebilir; site sesi kaydetmez veya göndermez. Bu nedenle sesle arama isteğe bağlıdır ve yazılı arama çevrimdışı alternatiftir.
+Doğal afetler, çatışma ve patlama sırasında sivil korunma, kişisel güvenlik, kaçırılma/alıkonulma, cinsel taciz ve cinsel şantaj, takip/stalker tehditleri, dijital tehditler ve temel ilk yardım; SOS ses/ekran sinyali, CPR ritim sayacı, nefes egzersizi ve yerel afet çantası listesi yer alır. Mikrofonla konuşma tanıma tarayıcı hizmetince cihaz dışında işlenebilir; site sesi kaydetmez veya göndermez. Bu nedenle sesle arama isteğe bağlıdır ve yazılı arama çevrimdışı alternatiftir.
 
 ## Gizlilik ve güvenlik
 

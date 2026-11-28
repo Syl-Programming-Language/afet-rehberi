@@ -150,7 +150,7 @@ global.window = {
 """
         checks = r"""
 const byId = id => document.getElementById(id);
-assert.equal(byId("cards").children.length, 15, "all response modules render");
+assert.equal(byId("cards").children.length, 18, "all response modules render");
 byId("search").value = "çocuk boğulma";
 byId("search").listeners.input({target:byId("search")});
 assert.equal(byId("cards").children.length, 1,
@@ -225,8 +225,8 @@ assert.match(byId("cards").children[0].children[1].textContent, /Bomba/);
                 self.assertIsNotNone(match, "Missing translated crisis modules")
                 self.assertEqual(
                     len(re.findall(r'\["(?:hazards|conflict|safety|medical)"', match.group(1))),
-                    6,
-                    "Expected six translated crisis/medical modules",
+                    9,
+                    "Expected nine translated crisis/medical modules",
                 )
 
     def test_pwa_files_and_offline_cache(self) -> None:
