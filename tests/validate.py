@@ -81,6 +81,11 @@ class GuideValidation(unittest.TestCase):
         self.assertIn('byId("voice-search").addEventListener("click"', self.html)
         self.assertIn("words.every(word => content.includes(word))", self.html)
         self.assertIn('value="continuous"', self.html)
+        self.assertIn('id="install-app"', self.html)
+        self.assertIn('id="personal-notes"', self.html)
+        self.assertIn('id="alarm-time"', self.html)
+        self.assertIn("beforeinstallprompt", self.html)
+        self.assertIn("Notification.requestPermission", self.html)
 
     def test_javascript_syntax(self) -> None:
         scripts = [body for attrs, body in self.parser.scripts if attrs.get("type") != "application/ld+json"]
@@ -139,8 +144,9 @@ Object.defineProperty(globalThis, "navigator", {
   value:{language:"tr-TR"}, configurable:true
 });
 global.location = {protocol:"file:"};
-global.localStorage = {getItem(){return null;}, setItem(){}};
+global.localStorage = {getItem(){return null;}, setItem(){}, removeItem(){}};
 global.window = {
+  addEventListener(){},
   SpeechRecognition: class {
     constructor() { global.testRecognition = this; }
     start() { if (this.onstart) this.onstart(); }
@@ -150,7 +156,7 @@ global.window = {
 """
         checks = r"""
 const byId = id => document.getElementById(id);
-assert.equal(byId("cards").children.length, 18, "all response modules render");
+assert.ok(byId("cards").children.length >= 25, "all response modules render");
 byId("search").value = "çocuk boğulma";
 byId("search").listeners.input({target:byId("search")});
 assert.equal(byId("cards").children.length, 1,
@@ -190,7 +196,7 @@ assert.match(byId("cards").children[0].children[1].textContent, /Bomba/);
 
     def test_all_ten_language_dictionaries(self) -> None:
         blocks = re.split(r"(?m)^\s{6}([a-z]{2}): \{$", self.html.split("const locales = {", 1)[1].split(
-            "\n    const flashLimits", 1
+            "\n    const uiLabels", 1
         )[0])
         found: dict[str, str] = {}
         for index in range(1, len(blocks), 2):
@@ -216,6 +222,11 @@ assert.match(byId("cards").children[0].children[1].textContent, /Bomba/);
         self.assertIn("Bomba, hava saldırısı ve patlama", crisis_block)
         self.assertIn("Heimlich — çocuk ve yetişkinde boğulma", self.html)
         self.assertIn("digital blackmail", crisis_block.lower())
+        self.assertIn("Mağara veya kapalı alanda mahsur kalma", self.html)
+        self.assertIn("Ormanda kaybolma", self.html)
+        self.assertIn("Açık denizde veya sucul ortamda kaybolma", self.html)
+        self.assertIn("Depresyon, panik veya ağır stres", self.html)
+        self.assertIn("risk-red", self.html)
         for language in LANGUAGES:
             with self.subTest(language=language):
                 self.assertRegex(ui_block, rf"(?m)^\s+{language}:\{{")

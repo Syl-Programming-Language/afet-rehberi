@@ -29,6 +29,10 @@
     *{box-sizing:border-box}html{background:var(--bg);scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-size:18px;line-height:1.55}button,input,select{font:inherit}button,a,select{touch-action:manipulation}a{color:var(--accent)}button{min-height:48px;padding:.65rem .9rem;border:2px solid var(--accent);border-radius:.65rem;background:#111;color:#fff;font-weight:750;cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:3px}button:hover{background:#242000}button[aria-pressed=true]{background:var(--accent);color:#000}.skip{position:absolute;left:-9999px}.skip:focus{left:1rem;top:1rem;z-index:10;background:#000;padding:1rem}.top{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:space-between;padding:.75rem max(1rem,env(safe-area-inset-left));background:#000;border-bottom:1px solid var(--line)}.brand{font-size:1.15rem;font-weight:900}.language{display:flex;gap:.4rem;align-items:center}.language select{max-width:9rem;min-height:44px;background:var(--panel);color:var(--text);border:1px solid #aaa;border-radius:.5rem;padding:.4rem}.wrap{width:min(100% - 1.25rem,900px);margin:auto}.hero{padding:1.5rem 0 1rem}.hero h1{font-size:clamp(2rem,7vw,3.2rem);line-height:1.1;margin:.3rem 0}.hero p{color:var(--muted);max-width:65ch}.manifesto{border-left:5px solid var(--green);padding:.8rem 1rem;background:#06140b;font-weight:700}.download{width:100%;margin:.5rem 0 1rem;background:var(--accent);color:#000;font-weight:900}.notice{border-left:5px solid var(--danger);padding:.8rem 1rem;background:#190909;color:#fff}.search-row{display:flex;gap:.5rem}.searchbox{width:100%;min-height:54px;border:2px solid #aaa;border-radius:.7rem;background:#111;color:#fff;padding:.7rem 1rem;font-size:1.1rem}.mic{min-width:58px;font-size:1.35rem}.filters{display:flex;flex-wrap:wrap;gap:.45rem;margin:.7rem 0}.filters button{min-height:42px;padding:.45rem .7rem;font-size:.95rem}.age-note{border-left:4px solid var(--accent);padding:.7rem 1rem;background:#151200;color:#fff}.section-title{font-size:1.65rem;margin:1.6rem 0 .7rem}.grid{display:grid;grid-template-columns:1fr;gap:.7rem}.card,.tool,.checklist{border:1px solid var(--line);border-radius:.8rem;background:var(--panel);padding:1rem}.card h3,.tool h3{margin:.1rem 0 .3rem;font-size:1.25rem}.tag{color:var(--accent);font-size:.85rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em}.card[data-group=conflict] .tag,.card[data-group=safety] .tag{color:var(--danger)}.card[data-group=medical] .tag{color:var(--green)}.card ul{padding-inline-start:1.3rem;margin:.5rem 0}.card li{margin:.3rem 0}.age-guidance{border-top:1px solid var(--line);padding-top:.6rem;color:var(--accent)}.tools{display:grid;gap:.8rem}.tool p{color:var(--muted)}.tool-controls{display:flex;gap:.5rem;flex-wrap:wrap}.tool-controls button{flex:1}.status{min-height:1.6em;color:var(--green)}.timer{font-size:2rem;font-weight:900;color:var(--accent)}.breath-circle{width:130px;height:130px;margin:1rem auto;border:4px solid var(--accent);border-radius:50%;display:grid;place-items:center;transition:transform 1s ease-in-out;transform:scale(.75);font-weight:850}.breath-circle.inhale{transform:scale(1.15)}.list{display:grid;gap:.4rem}.list label{display:flex;gap:.7rem;align-items:flex-start;padding:.5rem;border-bottom:1px solid var(--line)}.list input{width:22px;height:22px;accent-color:var(--accent);flex:none}.diagram{display:block;width:min(100%,300px);height:auto;margin:.5rem auto;background:#080808;border-radius:.7rem}.hidden{display:none!important}.footer{border-top:1px solid var(--line);margin-top:2rem;padding:1rem 0 2rem;color:var(--muted);font-size:.9rem}.flash-overlay{position:fixed;inset:0;z-index:20;background:#fff;color:#000;display:grid;place-items:center;text-align:center;padding:1rem}.flash-overlay button{border-color:#000;color:#000;background:#fff}html[dir=rtl] .notice,html[dir=rtl] .manifesto,html[dir=rtl] .age-note{border-left:0;border-right:5px solid var(--danger)}html[dir=rtl] .tag{text-align:right}
     @media(min-width:650px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tools{grid-template-columns:repeat(2,minmax(0,1fr))}.top{padding-inline:calc((100% - 900px)/2);padding-inline: max(1rem,calc((100% - 900px)/2))}}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+    .risk-badge{display:inline-block;margin:.35rem 0;padding:.25rem .55rem;border-radius:999px;font-size:.82rem;font-weight:900}
+    .risk-red{border:1px solid var(--danger);color:#fff;background:#330808}
+    .risk-yellow{border:1px solid var(--accent);color:#fff;background:#332800}
+    .risk-green{border:1px solid var(--green);color:#fff;background:#082b18}
   </style>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"WebSite","name":"Afet Rehberi","url":"https://syl-programming-language.github.io/afet-rehberi/","inLanguage":["tr","en","ar","es","pt","ru","zh","de","fr","ja"],"author":{"@type":"Person","name":"Mustafa SOYLU"},"description":"Ücretsiz, reklamsız, veri toplamayan ve çevrimdışı çalışabilen evrensel afet hazırlığı kamu hizmeti."}
@@ -50,6 +54,8 @@
       <p data-i="intro">Çevrimdışı kullanılabilen hazırlık ve temel ilk yardım rehberi. Acil durumda önce güvenliğini sağla ve yerel acil servisi ara.</p>
       <p class="manifesto" data-ui="manifesto">İnsanlık yararına evrensel bir kamu hizmetidir: tamamen ücretsiz ve reklamsızdır, bu site kişisel veri toplamaz; hafif tasarımı eski ve düşük donanımlı cihazlarda da çalışır. Ana rehber internetsiz kullanılabilir.</p>
       <button id="download" class="download" data-i="download">Çevrimdışı Tek Dosya İndir (afet-rehberi.html)</button>
+      <button id="install-app" class="download" type="button" hidden>Telefon veya Masaüstüne Kur</button>
+      <p id="install-status" class="status" aria-live="polite"></p>
       <p class="notice" role="note" data-i="disclaimer">Bu içerik eğitim amaçlıdır; profesyonel eğitim, acil servis veya yerel yetkililerin yönlendirmesinin yerini tutmaz. Tehlikeli alana girme. Mümkün olduğunda yerel acil numarayı ara ve operatörün talimatlarını izle.</p>
     </section>
     <section aria-labelledby="search-title">
@@ -85,6 +91,20 @@
         </article>
         <article class="tool checklist">
           <h3 data-i="bagTitle">Afet çantası kontrol listesi</h3><p data-i="bagDesc">İşaretlerin bu cihazda saklanır.</p><div id="bag-list" class="list"></div>
+        </article>
+        <article class="tool">
+          <h3>Kişisel acil notları</h3>
+          <p>İletişim, kan grubu, ilaç ve güvenli buluşma yerini bu cihazda kaydet. Notlar buluta gönderilmez.</p>
+          <textarea id="personal-notes" rows="5" maxlength="4000" style="width:100%;resize:vertical;background:#111;color:#fff;border:1px solid #777;border-radius:.5rem;padding:.7rem" aria-label="Kişisel acil notları"></textarea>
+          <div class="tool-controls"><button id="save-notes" type="button">Notları kaydet</button><button id="clear-notes" type="button">Notları sil</button></div>
+          <p id="notes-status" class="status" aria-live="polite"></p>
+        </article>
+        <article class="tool">
+          <h3>Kişisel alarm</h3>
+          <p>Uygulama açıkken çalışan tarih/saat alarmı kur. Bildirim izni isteğe bağlıdır.</p>
+          <input id="alarm-time" type="datetime-local" style="width:100%;min-height:48px;background:#111;color:#fff;border:1px solid #777;border-radius:.5rem;padding:.6rem">
+          <div class="tool-controls"><button id="set-alarm" type="button">Alarm kur</button><button id="clear-alarm" type="button">Alarmı sil</button></div>
+          <p id="alarm-status" class="status" aria-live="polite"></p>
         </article>
       </div>
     </section>
@@ -254,6 +274,117 @@
       fr:[["hazards","Tempêtes, avalanches et météo extrême","Suivez les alertes officielles et éloignez-vous des avalanches, crues et arbres menaçant de tomber. Abritez-vous dans un bâtiment solide loin des fenêtres."],["conflict","Alerte aérienne et explosion","Gagnez l'abri solide le plus proche et éloignez-vous des fenêtres et vitres. Après une explosion, évitez incendie, effondrement et objets suspects. Appelez les secours."],["conflict","Danger chimique / biologique","Ne vous approchez pas d'un rejet suspect et ne le touchez pas. Suivez les consignes d'évacuation ou de confinement. En cas d'exposition, contactez les secours."],["safety","Menace et sécurité personnelle","Priorité à rejoindre un lieu sûr et fréquenté ; ne suivez ni ne confrontez pas la personne. Si possible, contactez les secours et une personne de confiance."],["safety","Enlèvement et rétention","Ne paniquez pas et ne faites pas de geste brusque qui augmenterait le danger. À une occasion sûre, envoyez un signal ou appelez un contact convenu. Notez lieu, véhicule, vêtements et heure ; après la fuite, rejoignez un lieu sûr et appelez les secours."],["safety","Agression sexuelle et chantage","Rejoignez un lieu sûr et ne confirmez aucun nouveau rendez-vous ni paiement. En danger immédiat appelez les secours. Conservez les messages et comptes sans modifier les preuves, puis contactez une personne de confiance et un service d'aide."],["safety","Traque et menaces persistantes","Changez routines et horaires, évitez les lieux isolés, protégez comptes et localisation. Ne confrontez pas la personne ; conservez les preuves et contactez les autorités."],["safety","Chantage et harcèlement numérique","Ne répondez pas, ne payez pas et ne partagez pas de contenu privé supplémentaire. Conservez les preuves intactes, sécurisez les comptes et contactez une personne de confiance ou les autorités."],["medical","Intoxication et hypothermie","Ne faites pas vomir en cas d'intoxication suspectée ; appelez les secours et gardez l'emballage. Protégez du vent, retirez les vêtements mouillés et couvrez de couches sèches."]],
       ja:[["hazards","暴風雨・雪崩・異常気象","公式の警報に従い、雪崩、洪水、倒れそうな木から離れてください。窓から離れた頑丈な建物に避難します。"],["conflict","空襲警報と爆発","最寄りの頑丈な避難場所へ移動し、窓やガラスから離れてください。爆発後は火災、崩落、不審物を避け、安全になってから緊急サービスへ連絡します。"],["conflict","化学 / 生物の危険","漏出が疑われる場所に近づかず、触れたり臭いを確かめたりしないでください。避難または屋内退避の指示に従い、曝露時は緊急サービスへ連絡してください。"],["safety","脅迫と身の安全","まず安全で人のいる場所へ移動し、相手を追跡したり対立したりしないでください。安全なら地域の緊急窓口と信頼できる人に連絡します。"],["safety","誘拐と拘束","慌てたり突然行動したりして危険を増やさないでください。安全な機会に警告信号や事前の連絡先へ連絡します。場所、車、服装、時刻を覚え、脱出後は安全な人のいる場所へ行き緊急通報してください。"],["safety","性的嫌がらせと性的恐喝","安全な人のいる場所へ移動し、追加の会合や支払いに応じないでください。差し迫った危険では緊急通報し、メッセージや証拠を改変せず保存し、信頼できる人と支援機関へ相談します。"],["safety","ストーカーと継続的脅迫","行動や移動時間を変え、ひとりで孤立した場所で待たないでください。アカウントと位置共有を保護し、相手と対立しないでください。証拠を保管し、当局と支援者へ相談します。"],["safety","デジタル恐喝と嫌がらせ","返信、支払い、追加の個人情報の共有をしないでください。証拠を改変せず保存し、アカウントを保護して信頼できる人や当局へ相談します。"],["medical","中毒・低体温","中毒が疑われる場合は吐かせず、救急に連絡して容器を保管します。風を避け、濡れた服を脱がせて乾いたもので覆います。意識障害があれば緊急に助けを求めます。"]]
     };
+    const riskLabels = {
+      tr:["KIRMIZI · ACİL","SARI · DİKKAT","YEŞİL · GÜVENLİ"],en:["RED · EMERGENCY","YELLOW · CAUTION","GREEN · SAFE"],ar:["أحمر · طوارئ","أصفر · انتباه","أخضر · آمن"],es:["ROJO · EMERGENCIA","AMARILLO · PRECAUCIÓN","VERDE · SEGURO"],pt:["VERMELHO · EMERGÊNCIA","AMARELO · CUIDADO","VERDE · SEGURO"],ru:["КРАСНЫЙ · ЭКСТРЕННО","ЖЁЛТЫЙ · ОСТОРОЖНО","ЗЕЛЁНЫЙ · БЕЗОПАСНО"],zh:["红色 · 紧急","黄色 · 注意","绿色 · 安全"],de:["ROT · NOTFALL","GELB · ACHTUNG","GRÜN · SICHER"],fr:["ROUGE · URGENCE","JAUNE · ATTENTION","VERT · SÛR"],ja:["赤 · 緊急","黄 · 注意","緑 · 安全"]
+    };
+    const survivalCards = {
+      tr:[
+        ["hazards","Mağara veya kapalı alanda mahsur kalma","Hareketi ve oksijen tüketimini azalt; sesli bağırmak yerine düdük veya kapalıya yansıyan ritmik vurma kullan. Alanı terk etme veya karanlıkta ilerleme. Telefon, saat veya mağara koordinatlarını acil noktaya bildir; konumundan ayrılma ve suya ya da çöküş bölgesine yaklaşma.",0],
+        ["hazards","Ormanda kaybolma","Dur, otur ve panik yapma; dönmek yerine son bilinen iz, yol veya su kaynağından ayrılma. Görünür bir açıklıkta kal, gece açıkta kalma, suyu güvenli kaynaktan al ve üç/altı sinyal kuralını akıl tut. Telefonla acil yardım ve kesin konumu paylaş; hareketli olmadan iz bırak.",0],
+        ["hazards","Açık denizde veya sucul ortamda kaybolma","Düzeneği koru, yüzerken güç harcama ve ısı kaybını önle; trafik hattından çık. Gemiden düşenler için emniyet kemeri/PFD kullan, bot veya parçalardan kurtarıcı oluşturma. Su içme isteğini azaltma, tuzlu su içme. Açık alanda EPI, ayna veya kırmızı bezle sinyal ver.",0],
+        ["hazards","Aşırı ısı ve sıcak çarpması","Serin gölgeye geç, sıkı giysileri gevşet ve vücuda serin su uygulayın; bilinçsiz, nöbet geçiren veya sıcak/cilt durumu kötüleşen kişiyi acile bildirin. Susuz veya bilinci kapalıysa içecek verme.",0],
+        ["hazards","Aşırı soğuk, hipotermi ve donma","Islak giysiyi çıkar, kuru katmanla sar ve rüzgardan koru. Buzlu dokuları ovma, ısının direkten gelen kömürle uygulama. Bilinç değişikliği veya titreme durduysa acil yardım ara.",0],
+        ["hazards","Araç veya ev kazası","Motoru ve elektrik, yakıt tehlikesini kontrol et; güvenliyken evden/araçtan uzaklaş. Yaralıyı gerekmedikçe taşımayıp ortamı güvene al. Deprem/kaza sonrası kapalı alanlara girme; gaz kokusu varsa ateşleme yapma.",1],
+        ["hazards","Yükseklik, dağ ve yanımız kaybı","Hava ve eğim koşulunu kontrol et; kötüleşirse geçit yerine güvenli noktada bekle. Yüksek vadi, fırtına veya karla karşılaşılırsa geri dönüşü planla. Yüksekliği hızla azaltma; dağ yolculuğunda hiçbir zaman yalnız rota seçme.",1],
+        ["safety","Depresyon, panik veya ağır stres","Nefesini yavaşlat, yalnız kalma ve güvendiğin kişiye “şu anda güvende değilim” şeklinde sinyal ver. Kendine zarar vermek, ölmek veya başkasına zarar verme düşüncesi varsa hemen 112/yerel kriz hattını ara. Hızlı kararlar verme; güvenli insan ve yerle kal.",0],
+        ["safety","Kaza veya kayıp sonrası şok","Otura, konuş, nefesini ve zamanı takip et. Başkalarını suçlama veya kendini suçlama; ayrıntıları güvenli sırayla kaydet. Ciddi kanama, bilinç değişimi, nefes darlığı veya göğüs ağrısında acil yardım çağır.",1],
+        ["hazards","Günlük erken güvenlik kontrolü","Su, güç, ışık, ilk yardım, hava durumu ve yalnızlık durumunu kontrol et; ayrılacağın zaman, rota ve beklenen dönüşü güvenilir kişiyle paylaş. Acil durumda kesin konum, hava durumu ve ihtiyaçları bildir.",2],
+        ["hazards","Elektrik kesintisi veya izolasyon","Soğutma ve ısıtma için güvenli alan aç, kömür, propan veya açık ateşi iç mekanında kullanma. Pilleri ve radyoyu koru, katmanlı giyin, su ve ilaçları hazır tut. Gaz kokusu, duman veya elektrik tehlikesinde 112 ara.",1]
+      ],
+      en:[
+        ["hazards","Trapped in a cave or confined place","Reduce movement and oxygen use. Use a whistle or rhythmic tapping instead of shouting. Do not move into darkness or unstable areas. Share location and time with rescuers.",0],
+        ["hazards","Lost in a forest","Stop and sit down. Return only if your route is clearly marked. Stay visible, seek shelter, use safe water and leave regular signals. Call emergency services and share last known location.",0],
+        ["hazards","Lost at open sea","Preserve warmth and energy. Use a PFD if available, stay with floating wreckage and keep out of shipping lanes. Use a mirror or bright cloth to signal; never drink seawater.",0],
+        ["hazards","Heat illness or heat stroke","Move to shade, loosen clothing and cool the person. For confusion, seizure or loss of consciousness call emergency services. Never give fluids to an unresponsive person.",0],
+        ["hazards","Extreme cold and frostbite","Remove wet clothing, use dry layers and shelter from wind. Do not rub frozen tissue or apply intense direct heat. Seek urgent help if awareness changes or shivering stops.",0],
+        ["hazards","Vehicle or home accident","Remove only from immediate danger, then keep the area safe. Do not enter a damaged building or move seriously injured people unless exposed to danger. Leave if gas, smoke or fire is present.",1],
+        ["hazards","Altitude or mountain hazard","Check weather and terrain. Turn back before a pass becomes unsafe, avoid fast ascent and do not continue alone in severe conditions.",1],
+        ["safety","Depression, panic or severe stress","Slow breathing, stay with trusted people and state clearly when you are unsafe. If you plan to harm yourself or others, call emergency services or a local crisis line now.",0],
+        ["safety","Shock after accident or loss","Sit or lie down, breathe slowly and avoid blame. Record events safely and seek support. Call emergency services for severe bleeding, breathing difficulty or loss of consciousness.",1],
+        ["hazards","Power outage or isolation","Use safe light and heating. Never use charcoal or fuel heaters indoors. Protect water, medicines, radio and batteries; leave if smoke or gas is suspected.",1]
+      ],
+      ar:[
+        ["hazards","الحصر في كهف أو مكان مغلق","قلل الحركة واستخدام الأكسجين؛ استخدم صافرة أو طرقاً منتظماً بدلاً من الصراخ. لا تتحرك في الظلام أو مناطق الانهيار وأرسل مكانك ووقتك للإنقاذ.",0],
+        ["hazards","الضياع في الغابة","توقف واجلس ولا تعد عشوائياً. ابقَ مرئياً، وابحث عن مأوى وماء آمناً واترك إشارات منتظمة. اتصل بالطوارئ وأرسل آخر موقع معروف.",0],
+        ["hazards","الضياع في البحر","حافظ على الدفء والطاقة واستخدم سترة النجاة إن وجدت والبقاء قرب عوامات أو حطام صلب، ابتعد عن طرق السفن ولا تشرب ماء البحر.",0],
+        ["hazards","ضربة شمس أو مرض حار","انتقل للظل، بفك الملابس وبرّد الشخص. عند الارتباك أو التشنج اتصل بالطوارئ ولا تعطي السوائل لشخص فاقد الوعي.",0],
+        ["hazards","البرد الشديد والصقيع","انزع الملابس المبتلة وغطِ بطبقات جافة واحتمِ من الريح. لا تدلك المناطق المتجمدة ولا تستخدم حرارة مباشرة قوية. اطلب المساعدة عند تغير الوعي.",0],
+        ["hazards","حادث سيارة أو منزل","ابتعد عن الخطر وحافظ على مكان آمن. لا تنقل المصاب القليل الحركة إلا للخطر المباشر ولا تدخل مبنى متضرراً. عند غاز أو دخان أو حريق اخرج واتصل بالطوارئ.",1],
+        ["safety","الاكتئاب والقلق أو الإجهاد الشديد","تنفس ببطء وابقَ مع أشخاص موثوقين. عند التفكير بإيذاء النفس أو الآخرين اتصل بالطوارئ أو خط أزمات محلياً الآن.",0],
+        ["safety","الصدمة بعد حادث أو فقد","اجلس وتنفس وكن لطيفاً مع نفسك؛ سجل الواقعة دون إدانة. عند نزيف شديد أو صعوبة تنفس أو فقد الوعي اتصل بالطوارئ.",1]
+      ],
+      es:[
+        ["hazards","Atrapado en una cueva o recinto cerrado","Reduce movimiento y consumo de aire. Usa silbato o golpes rítmicos; no avances a oscuras ni entres en zonas inestables. Informa ubicación y hora a los equipos de rescate.",0],
+        ["hazards","Perdido en el bosque","Detente y vuelve solo por una ruta claramente marcada. Mantente visible, busca refugio y agua segura y deja señales. Llama a emergencias y comparte tu última posición.",0],
+        ["hazards","Perdido en mar abierto","Conserva energía y calor, usa chaleco si existe y permanece junto a restos flotantes fuera de rutas. No bebas agua salada; usa espejo o tela brillante para señalizar.",0],
+        ["hazards","Golpe de calor","Pasa a la sombra, afloja ropa y enfría. Si hay confusión, convulsión o pérdida de conciencia, llama a emergencias. No des líquidos a una persona inconsciente.",0],
+        ["hazards","Frío extremo y congelación","Quita ropa húmeda, usa capas secas y resguárdate del viento. No frotes tejido congelado ni uses calor directo intenso. Pide ayuda urgente si cambia la conciencia.",0],
+        ["hazards","Accidente doméstico o de vehículo","Sal solo del peligro inmediato y asegura el área. No entres a estructuras dañadas ni muevas a lesionados salvo riesgo directo. Ante gas, humo o fuego, llama a emergencias.",1],
+        ["safety","Depresión, pánico o estrés grave","Respira despacio y permanece con personas de confianza. Si piensas hacerte daño o dañar a otros, llama a emergencias o a una línea local de crisis ahora.",0],
+        ["safety","Shock tras accidente o pérdida","Siéntate, respira despacio y evita culparte. Conserva detalles de forma segura y pide apoyo. Llama a emergencias ante sangrado intenso, falta de aire o pérdida de conciencia.",1]
+      ],
+      pt:[
+        ["hazards","Preso em caverna ou espaço fechado","Reduza movimento e consumo de ar. Use apito ou batidas rítmicas em vez de gritos. Não avance no escuro ou em áreas instáveis; informe localização e hora ao resgate.",0],
+        ["hazards","Perdido na floresta","Pare e sente-se; só volte por rota claramente conhecida. Fique visível, procure abrigo e água segura e deixe sinais. Ligue para emergência e informe o último local.",0],
+        ["hazards","Perdido em mar aberto","Conserve calor e energia, use colete salva-vidas e fique junto a flutuações fora de rotas. Não beba água salgada; use espelho ou tecido brilhante para sinalizar.",0],
+        ["hazards","Intermação ou insolação","Vá à sombra, afrouxe roupas e resfrie. Confusão, convulsão ou inconsciência exigem emergência. Não dê líquidos a pessoa inconsciente.",0],
+        ["hazards","Frio extremo e congelamento","Retire roupa molhada, use camadas secas e proteja do vento. Não esfregue tecido congelado nem use calor direto intenso. Peça ajuda urgente diante de alteração de consciência.",0],
+        ["hazards","Acidente em casa ou veículo","Afaste-se do risco imediato e proteja a área. Não entre em estrutura danificada nem mova feridos salvo perigo direto. Com gás, fumaça ou fogo, saia e chame emergência.",1],
+        ["safety","Depressão, pânico ou estresse severo","Respire devagar e fique com pessoas confiáveis. Se pensar em se ferir ou ferir outros, ligue agora para emergência ou linha local de crise.",0],
+        ["safety","Choque após acidente ou perda","Sente-se, respire devagar e evite culpa. Guarde detalhes com segurança e peça apoio. Sangramento intenso, falta de ar ou inconsciência exigem emergência.",1]
+      ],
+      ru:[
+        ["hazards","Ловушка в пещере или замкнутом помещении","Сократите движение и расход воздуха; используйте свисток или ритмичные удары вместо криков. Не двигайтесь в темноте или зонах обрушения, сообщите координаты.",0],
+        ["hazards","Потеря в лесу","Остановитесь и сядьте. Не уходите без чёткой тропы. Останьтесь заметными, найдите укрытие и безопасную воду, оставляйте сигналы. Позвоните в экстренную службу.",0],
+        ["hazards","Потеря в открытом море","Берегите силы и тепло, используйте жилет и держитесь у плавучих предметов вне судоходных путей. Не пейте морскую воду; используйте зеркало или яркую ткань.",0],
+        ["hazards","Тепловой удар","Перейдите в тень, ослабьте одежду и охлаждайте человека. При спутанности, судорогах или потере сознания звоните в экстренную службу.",0],
+        ["hazards","Сильный холод и обморожение","Снимите мокрую одежду, наденьте сухие слои и укройтесь от ветра. Не растирайте ткань льда и не используйте сильный прямой нагрев.",0],
+        ["hazards","Домашний или дорожный аварийный случай","Уйдите от непосредственной опасности и обеспечьте безопасность. Не входите в поврежденные постройки. При газе, дыме или огне звоните в экстренную службу.",1],
+        ["safety","Депрессия, паника или тяжёлый стресс","Дышите медленно, оставайтесь с надёжным человеком. При мыслях навредить себе или другим срочно звоните в экстренную службу или кризисную линию.",0],
+        ["safety","Шок после аварии или потери","Сядьте, дышите медленно и не вините себя. Записывайте события безопасно и ищите поддержку. При кровотечении или потере сознания звоните экстренным службам.",1]
+      ],
+      zh:[
+        ["hazards","被困洞穴或封闭空间","减少移动和氧气消耗。用哨声或节奏敲击代替呼喊，不要在黑暗或不稳定区域移动，并将位置和时间告知救援人员。",0],
+        ["hazards","在森林迷路","停下并坐下，不要盲目折返。保持明显可见，寻找遮蔽物和安全水源并留下规律信号。拨打急救电话并报告最后位置。",0],
+        ["hazards","在远海迷路","保存体力和体温，使用救生衣并留在漂浮物旁且远离航道。不喝海水，用镜子或亮布发信号。",0],
+        ["hazards","中暑或热射病","前往阴凉处，放松衣物并降温。意识混乱、抽搐或昏迷时拨打急救电话，不向无意识者喂水。",0],
+        ["hazards","严重寒冷或冻伤","脱去湿衣，穿干燥衣物并避风。不要揉搓冻伤组织或使用强烈直接加热；意识改变时立即求助。",0],
+        ["hazards","家中或车辆事故","远离直接危险并保护现场，不进入受损建筑或移动重伤者，除非直接受威胁。有燃气、烟雾或火灾立即呼救。",1],
+        ["safety","抑郁、恐慌或严重压力","缓慢呼吸，留在可信任的人身边。如果有伤害自己或他人的想法，立即拨打急救或危机热线。",0],
+        ["safety","事故或失去亲人后的休克","坐下，缓慢呼吸，不责备自己。安全记录事件并寻求支持。严重出血、呼吸困难或昏迷时拨打急救。",1]
+      ],
+      de:[
+        ["hazards","In Höhle oder engen Raum eingeschlossen","Bewegung und Sauerstoffverbrauch reduzieren. Pfeife oder regelmäßiges Klopfen statt Schreien nutzen. Nicht in Dunkelheit oder instabile Bereiche gehen; Ort und Zeit melden.",0],
+        ["hazards","Im Wald verirrt","Anhalten und hinsetzen. Nur auf einer eindeutig bekannten Route zurückkehren. Sichtbar bleiben, Schutz und sicheres Wasser suchen und regelmäßige Signale geben.",0],
+        ["hazards","Auf offener See verloren","Energie und Wärme erhalten, Rettungsweste nutzen und bei Treibgut außerhalb der Schifffahrtswege bleiben. Kein Meerwasser trinken; Spiegel oder helle Stoffe zum Signalisieren nutzen.",0],
+        ["hazards","Hitzeerschöpfung oder Hitzschlag","In Schatten gehen, Kleidung lockern und kühlen. Bei Verwirrung, Krampf oder Bewusstlosigkeit Notruf wählen.",0],
+        ["hazards","Extreme Kälte und Erfrierung","Nasse Kleidung entfernen, trockene Schichten und Windschutz nutzen. Gefrorenes Gewebe nicht reiben oder starke direkte Hitze anwenden.",0],
+        ["hazards","Haus- oder Verkehrsunfall","Direkte Gefahr verlassen und Bereich sichern. Beschädigte Gebäude oder Schwerverletzte nur bei unmittelbarer Gefahr verlassen/verschieben. Bei Gas, Rauch oder Feuer Notruf.",1],
+        ["safety","Depression, Panik oder schwere Belastung","Langsam atmen und bei vertrauten Personen bleiben. Bei Gedanken, sich oder andere zu verletzen, sofort Notruf oder Krisendienst wählen.",0],
+        ["safety","Schock nach Unfall oder Verlust","Hinsetzen, langsam atmen und nicht selbst beschuldigen. Ereignisse sicher festhalten und Unterstützung holen. Bei Blutung, Atemnot oder Bewusstlosigkeit Notruf.",1]
+      ],
+      fr:[
+        ["hazards","Coincé dans une grotte ou un espace fermé","Réduisez vos mouvements et votre consommation d'air. Utilisez un sifflet ou des coups réguliers. Ne partez pas dans le noir ou les zones instables; transmettez lieu et heure.",0],
+        ["hazards","Perdu en forêt","Arrêtez-vous et asseyez-vous. Ne revenez que par un chemin clairement connu. Restez visible, trouvez un abri et de l'eau sûre, faites des signaux réguliers et appelez les secours.",0],
+        ["hazards","Perdu en pleine mer","Préservez votre chaleur et votre énergie, utilisez un gilet et restez près d'un objet flottant hors des routes maritimes. Ne buvez pas d'eau de mer; utilisez un miroir ou tissu clair.",0],
+        ["hazards","Épuisement thermique ou coup de chaleur","Allez à l'ombre, desserrez les vêtements et rafraîchissez la personne. En cas de confusion, convulsion ou perte de connaissance, appelez les secours.",0],
+        ["hazards","Froid extrême et gelures","Retirez les vêtements mouillés, ajoutez des couches sèches et abritez-vous du vent. Ne frottez pas les tissus gelés ni n'appliquez une chaleur directe intense.",0],
+        ["hazards","Accident domestique ou routier","Quittez le danger immédiat et sécurisez la zone. N'entre pas dans une structure endommagée ni ne déplacez pas un blessé grave sauf danger direct. En cas de gaz, fumée ou feu, appelez les secours.",1],
+        ["safety","Dépression, panique ou détresse sévère","Respirez lentement et restez avec une personne de confiance. Si vous pensez vous faire du mal ou faire du mal à autrui, appelez immédiatement les secours ou une ligne de crise.",0],
+        ["safety","Choc après accident ou perte","Asseyez-vous, respirez lentement et évitez de vous blâmer. Notez les événements en sécurité et demandez du soutien. Appelez les secours en cas de saignement, difficulté respiratoire ou perte de connaissance.",1]
+      ],
+      ja:[
+        ["hazards","洞窟や閉鎖空間に閉じ込められた","移動と酸素消費を減らし、叫ぶ代わりに笛や一定間隔の音で合図します。暗闇や崩れやすい場所へ進まず、位置と時刻を救助へ伝えます。",0],
+        ["hazards","森林で迷った","立ち止まり座って落ち着きます。はっきりした経路以外で動かず、見える場所で待ち、毛布や乾いた衣類、安全な水と定期的な信号を用います。緊急サービスへ最後の場所を伝えます。",0],
+        ["hazards","沖合で遭難した","体力と体温を節約し、救命胴衣を着用して航路外の浮遊物に留まります。海水を飲まず、鏡や明るい布で合図します。",0],
+        ["hazards","熱中症","日陰へ移り、衣服を緩めて冷却します。混乱、けいれん、意識消失があれば緊急サービスへ連絡し、意識のない人に飲み物を与えません。",0],
+        ["hazards","重度の低体温・凍傷","濡れた衣服を脱ぎ、乾いた服で覆い風を避けます。凍った組織をこすったり強い直接加熱をしません。意識変化があれば緊急に助けを求めます。",0],
+        ["hazards","車や家での事故","直接の危険から離れ、周囲を安全にします。損傷した建物に入らず、重傷者は直接危険がなければ移動しません。ガス、煙、火災では緊急通報します。",1],
+        ["safety","うつ・パニック・重度のストレス","ゆっくり呼吸し、信頼できる人と一緒にいます。自分や他人を傷つける考えがあれば、今すぐ緊急サービスまたは危機相談窓口へ連絡します。",0],
+        ["safety","事故や喪失後のショック","座ってゆっくり呼吸し、自分を責めません。安全に出来事を記録し支援を求めます。激しい出血、呼吸困難、意識消失では緊急通報します。",1]
+      ]
+    };
+    const riskLabelKeys = riskLabels;
     const flashLimits = {
       tr:"Ekranda SOS ışık dizisi gösterir. Tarayıcı ekran parlaklığını değiştiremez; gerekirse cihaz parlaklığını kendin artır. Yanıp sönme ışığa duyarlı kişiler için risk oluşturabilir. Durdurmak için düğmeye bas.",
       en:"Flashes an SOS pattern on screen. Browsers cannot change display hardware brightness; increase your device brightness manually if needed. Flashing may affect photosensitive people. Press to stop.",
@@ -271,7 +402,7 @@
     const bagKey = "afet-rehberi-bag-v1";
     const byId = id => document.getElementById(id);
     let lang = "tr", audio = null, whistleTimer = 0, whistleActive = false, whistleOscillator = null, cprTimer = 0, breathTimer = 0, flashTimer = 0, flashIndex = 0;
-    let ageFilter = 0, categoryFilter = 0, recognition = null;
+    let ageFilter = 0, categoryFilter = 0, recognition = null, deferredInstall = null, alarmTimer = 0;
     const setText = (node, text) => { node.textContent = text; };
     const categoryKeys = ["all", "hazards", "conflict", "safety", "medical"];
     function renderFilters() {
@@ -302,7 +433,8 @@
       const cards = dict.cards.map(([title, detail, text, diagram], index) => ({
         title, detail, text, diagram, group: index < 4 ? "hazards" : "medical",
         ageSensitive: index === 4 || index === 6
-      })).concat(crisisCards[lang].map(([group, title, text]) => ({group, title, detail:"", text, diagram:false, ageSensitive:false})));
+      })).concat(crisisCards[lang].map(([group, title, text]) => ({group, title, detail:"", text, diagram:false, ageSensitive:false, risk:null})))
+        .concat((survivalCards[lang] || []).map(([group, title, text, risk]) => ({group, title, detail:"", text, diagram:false, ageSensitive:false, risk})));
       const matches = cards.filter(card => {
         const content = `${card.title} ${card.detail} ${card.text} ${labels.categories[categoryKeys.indexOf(card.group)]}`.toLocaleLowerCase(lang);
         return (categoryFilter === 0 || card.group === categoryKeys[categoryFilter])
@@ -315,6 +447,12 @@
         const tag = document.createElement("div"); tag.className = "tag"; tag.textContent = labels.categories[categoryKeys.indexOf(card.group)];
         const heading = document.createElement("h3"); heading.textContent = card.title;
         article.append(tag, heading);
+        if (card.risk !== null && card.risk !== undefined) {
+          const badge = document.createElement("div");
+          badge.className = `risk-badge risk-${["red","yellow","green"][card.risk]}`;
+          badge.textContent = riskLabels[lang][card.risk];
+          article.append(badge);
+        }
         if (card.detail) {
           const detail = document.createElement("p"); detail.textContent = card.detail; article.append(detail);
         }
@@ -406,6 +544,78 @@
         try { localStorage.setItem(bagKey, JSON.stringify(state)); } catch (error) { console.warn("Could not save checklist", error); }
       }
     });
+    window.addEventListener("beforeinstallprompt", event => {
+      event.preventDefault();
+      deferredInstall = event;
+      byId("install-app").hidden = false;
+    });
+    byId("install-app").addEventListener("click", async () => {
+      if (!deferredInstall) {
+        setText(byId("install-status"), "Tarayıcı menüsünden “Ana ekrana ekle” veya “Kur” seçeneğini kullanın.");
+        return;
+      }
+      deferredInstall.prompt();
+      await deferredInstall.userChoice;
+      deferredInstall = null;
+      byId("install-app").hidden = true;
+    });
+    window.addEventListener("appinstalled", () => {
+      byId("install-app").hidden = true;
+      setText(byId("install-status"), "Uygulama kurulumu tamamlandı.");
+    });
+    const notesKey = "afet-rehberi-personal-notes-v1";
+    try { byId("personal-notes").value = localStorage.getItem(notesKey) || ""; } catch (error) { console.warn("Could not load personal notes", error); }
+    byId("save-notes").addEventListener("click", () => {
+      try {
+        localStorage.setItem(notesKey, byId("personal-notes").value);
+        setText(byId("notes-status"), "Notlar bu cihazda kaydedildi.");
+      } catch (error) { setText(byId("notes-status"), "Notlar kaydedilemedi; tarayıcı depolama iznini kontrol edin."); }
+    });
+    byId("clear-notes").addEventListener("click", () => {
+      byId("personal-notes").value = "";
+      try { localStorage.removeItem(notesKey); setText(byId("notes-status"), "Notlar silindi."); }
+      catch (error) { setText(byId("notes-status"), "Notlar silinemedi."); }
+    });
+    function fireAlarm() {
+      try {
+        if ("Notification" in window && Notification.permission === "granted") {
+          new Notification("Afet Rehberi · Alarm", {body:"Kurulan kişisel alarm zamanı geldi.", tag:"afet-rehberi-alarm"});
+        }
+      } catch (error) { console.warn("Could not show alarm notification", error); }
+      setText(byId("alarm-status"), "Alarm zamanı geldi.");
+      localStorage.removeItem("afet-rehberi-alarm-v1");
+    }
+    function scheduleAlarm(timestamp) {
+      clearTimeout(alarmTimer);
+      const delay = timestamp - Date.now();
+      if (delay <= 0) { setText(byId("alarm-status"), "Gelecek bir tarih ve saat seç."); return; }
+      if (delay > 2147483647) { setText(byId("alarm-status"), "Alarm en fazla 24,8 gün sonrasına kurulabilir."); return; }
+      alarmTimer = setTimeout(fireAlarm, delay);
+      try { localStorage.setItem("afet-rehberi-alarm-v1", String(timestamp)); } catch (error) { console.warn("Could not save alarm", error); }
+      setText(byId("alarm-status"), "Alarm kuruldu.");
+    }
+    byId("set-alarm").addEventListener("click", async () => {
+      const value = byId("alarm-time").value;
+      if (!value) { setText(byId("alarm-status"), "Önce tarih ve saat seç."); return; }
+      if ("Notification" in window && Notification.permission === "default") {
+        try { await Notification.requestPermission(); } catch (error) { console.warn("Notification permission failed", error); }
+      }
+      scheduleAlarm(new Date(value).getTime());
+    });
+    byId("clear-alarm").addEventListener("click", () => {
+      clearTimeout(alarmTimer); alarmTimer = 0;
+      try { localStorage.removeItem("afet-rehberi-alarm-v1"); } catch (error) { console.warn("Could not clear alarm", error); }
+      byId("alarm-time").value = "";
+      setText(byId("alarm-status"), "Alarm silindi.");
+    });
+    try {
+      const savedAlarm = Number(localStorage.getItem("afet-rehberi-alarm-v1") || 0);
+      if (savedAlarm > 0) {
+        const date = new Date(savedAlarm);
+        byId("alarm-time").value = new Date(savedAlarm - date.getTimezoneOffset() * 60000).toISOString().slice(0,16);
+        scheduleAlarm(savedAlarm);
+      }
+    } catch (error) { console.warn("Could not restore alarm", error); }
     byId("download").addEventListener("click", () => {
       const blob = new Blob(["<!doctype html>\n", document.documentElement.outerHTML], {type:"text/html;charset=utf-8"});
       const url = URL.createObjectURL(blob), link = document.createElement("a");

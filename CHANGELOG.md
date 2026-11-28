@@ -3,6 +3,8 @@
 ## Unreleased
 
 - Added kidnapping/unlawful detention, sexual assault/sexual extortion, stalking/persistent threat, and digital evidence-safety guidance in 10 languages.
+- Added cave/confined-space, lost-in-forest/at-sea, vehicle/home accident, heat/cold, isolation/outage, depression/panic/stress and shock modules with red/yellow/green priority levels.
+- Added install action, local personal emergency notes, configurable local alarms and notification permission handling.
 - Added the public-service manifesto, local-only privacy details, and an explicit browser speech-recognition privacy notice.
 - Added opt-in voice search, five age-group filters, and topic tabs for hazards, conflict, personal safety, and first aid.
 - Added six translated safety modules in all 10 languages, including civilian shelter guidance, digital extortion response, poisoning, and hypothermia.
