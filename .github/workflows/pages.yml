@@ -27,10 +27,7 @@ jobs:
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: |
-            index.html
-            manifest.json
-            sw.js
+          path: .
   deploy:
     environment:
       name: github-pages
