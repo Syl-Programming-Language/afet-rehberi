@@ -28,4 +28,4 @@ Run the built-in checks with:
 python3 tests/validate.py
 ```
 
-The check validates the HTML structure and inline JavaScript syntax (when Node.js is available), translations, metadata, and PWA assets. GitHub Pages deployment is configured by [`.github/workflows/pages.yml`](./.github/workflows/pages.yml) for pushes to `main`.
+The check validates the HTML structure and inline JavaScript syntax (when Node.js is available), translations, metadata, and PWA assets. GitHub Pages deployment is configured by [`.github/workflows/pages.yml`](./.github/workflows/pages.yml) for pushes to `main`. A repository administrator must enable **Settings → Pages → Build and deployment → Source: GitHub Actions** once; the workflow token cannot change this repository setting.
