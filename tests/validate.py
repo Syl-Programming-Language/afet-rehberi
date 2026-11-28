@@ -246,6 +246,15 @@ assert.match(byId("cards").children[0].children[1].textContent, /Bomba/);
         self.assertIn("Ormanda kaybolma", self.html)
         self.assertIn("Açık denizde veya sucul ortamda kaybolma", self.html)
         self.assertIn("Depresyon, panik veya ağır stres", self.html)
+        forest_guidance = (
+            "GPS/harita konumunu", "stay on the line", "لا تحرق العشب الرطب",
+            "No quemes hierba mojada", "Não queime grama molhada",
+            "Не сжигайте мокрую траву", "不要烧湿草", "Kein nasses Gras",
+            "Ne brûlez pas d’herbe mouillée", "濡れた草"
+        )
+        for phrase in forest_guidance:
+            with self.subTest(forest_guidance=phrase):
+                self.assertIn(phrase, self.html)
         self.assertIn("risk-red", self.html)
         for language in LANGUAGES:
             with self.subTest(language=language):

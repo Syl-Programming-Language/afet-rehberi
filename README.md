@@ -18,6 +18,8 @@ Türkçe, İngilizce, Arapça (RTL), İspanyolca, Portekizce, Rusça, Çince, Al
 
 Doğal afetler, mağara veya kapalı alanda mahsur kalma, ormanda veya açık denizde kaybolma, araç ve ev kazaları, aşırı sıcak/soğuk, 12–14 yaş güvenliği, depresyon/panik, çatışma ve patlama, kişisel güvenlik, kaçırılma/alıkonulma, cinsel taciz ve şantaj, stalker tehditleri, dijital tehditler ve temel ilk yardım; SOS sinyali, CPR ritmi, nefes egzersizi ve afet çantası listesi yer alır. Risk kartları kırmızı (acil), sarı (dikkat) ve yeşil (güvenli adım) olarak önceliklendirilebilir. Mikrofonla konuşma tanıma tarayıcı hizmetince cihaz dışında işlenebilir.
 
+Ormanda kaybolma rehberi acil hatla iletişimi ve konum paylaşımını, telefon pilini korumayı ve görünür sinyal vermeyi kapsar. Bilinmeyen yabani bitki/mantar yenmemesi; ıslak ot yakarak duman çıkarılmaması ve ateşin yalnızca izinli, gerçekten güvenli koşullarda sınırlandırılması özellikle belirtilir.
+
 Enkaz düdüğünde “Sesli imdat + SOS” modu, seçili dilde kısa yardım çağrısını cihazın konuşma senteziyle aralıklı olarak okurken SOS tonunu da çalar. Bu özellik tarayıcı ve cihazda ilgili dilin ses desteğinin bulunmasına bağlıdır; bazı cihazlarda konuşma sentezi çevrimdışı çalışmayabilir veya cihazın konuşma motoru çevrimiçi hizmet kullanabilir. Site ses kaydetmez; destek yoksa SOS tonu çalışmaya devam eder.
 
 Alarm, enkaz düdüğü ve CPR ritmi için 0–200% uygulama ses seviyesi ayarı vardır ve tercih cihazda saklanır. Tarayıcı ve işletim sistemi ses sınırları uygulamanın kontrolü dışındadır; gerektiğinde cihazın medya sesini de yükselt. Yüksek ses ve kulaklık kullanımı işitmeye zarar verebilir.
