@@ -20,3 +20,5 @@
 - Added safety notes for loud audio, screen brightness limitations, device capability, and professional emergency guidance.
 - Added validation tests for page structure, language dictionaries, JavaScript syntax, and PWA files.
 - Replaced the Heimlich/choking diagram with a clearer adult back-position and upward-abdominal-pressure illustration.
+- Fixed personal alarms by adding audible Web Audio pulses, a test button, notification support and alarm-stop handling.
+- Added alarm modes for once, three pulses, continuous ringing and 1/2/5/10-minute durations.

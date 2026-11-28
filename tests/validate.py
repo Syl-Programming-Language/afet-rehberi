@@ -86,8 +86,16 @@ class GuideValidation(unittest.TestCase):
         self.assertIn('id="install-app"', self.html)
         self.assertIn('id="personal-notes"', self.html)
         self.assertIn('id="alarm-time"', self.html)
+        self.assertIn('id="alarm-mode"', self.html)
+        self.assertIn('value="three"', self.html)
+        self.assertIn('value="continuous"', self.html)
+        self.assertIn('value="60"', self.html)
+        self.assertIn("alarm-mode-v1", self.html)
         self.assertIn("beforeinstallprompt", self.html)
         self.assertIn("Notification.requestPermission", self.html)
+        self.assertIn('id="test-alarm"', self.html)
+        self.assertIn("playAlarmSound", self.html)
+        self.assertIn("alarmSoundTimer", self.html)
 
     def test_javascript_syntax(self) -> None:
         scripts = [body for attrs, body in self.parser.scripts if attrs.get("type") != "application/ld+json"]

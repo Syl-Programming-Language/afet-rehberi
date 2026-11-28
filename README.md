@@ -18,7 +18,7 @@ Türkçe, İngilizce, Arapça (RTL), İspanyolca, Portekizce, Rusça, Çince, Al
 
 Doğal afetler, mağara veya kapalı alanda mahsur kalma, ormanda veya açık denizde kaybolma, araç ve ev kazaları, aşırı sıcak/soğuk, 12–14 yaş güvenliği, depresyon/panik, çatışma ve patlama, kişisel güvenlik, kaçırılma/alıkonulma, cinsel taciz ve şantaj, stalker tehditleri, dijital tehditler ve temel ilk yardım; SOS sinyali, CPR ritmi, nefes egzersizi ve afet çantası listesi yer alır. Risk kartları kırmızı (acil), sarı (dikkat) ve yeşil (güvenli adım) olarak önceliklendirilebilir. Mikrofonla konuşma tanıma tarayıcı hizmetince cihaz dışında işlenebilir.
 
-Telefon ve masaüstü tarayıcılarından PWA “Kur” düğmesini veya tarayıcının “Ana ekrana ekle” seçeneğini kullanarak uygulamayı doğrudan cihazına ekleyebilirsin. Kişisel acil notlar ve alarm yalnızca bu cihazın yerel depolamasında tutulur; alarm bildirimleri tarayıcı açıkken çalışır ve bildirim izni gerektirir.
+Telefon ve masaüstü tarayıcılarından PWA “Kur” düğmesini veya tarayıcının “Ana ekrana ekle” seçeneğini kullanarak uygulamayı doğrudan cihazına ekleyebilirsin. Kişisel acil notlar ve alarm yalnızca bu cihazın yerel depolamasında tutulur; alarm bildirimleri tarayıcı açıkken çalışır ve bildirim izni gerektirir. Alarmı bir kez, üç kez, aralıksız veya 1/2/5/10 dakika olarak ayarlayabilirsin.
 
 ## Gizlilik ve güvenlik
 

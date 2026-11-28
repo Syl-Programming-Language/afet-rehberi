@@ -103,7 +103,16 @@
           <h3>Kişisel alarm</h3>
           <p>Uygulama açıkken çalışan tarih/saat alarmı kur. Bildirim izni isteğe bağlıdır.</p>
           <input id="alarm-time" type="datetime-local" style="width:100%;min-height:48px;background:#111;color:#fff;border:1px solid #777;border-radius:.5rem;padding:.6rem">
-          <div class="tool-controls"><button id="set-alarm" type="button">Alarm kur</button><button id="clear-alarm" type="button">Alarmı sil</button></div>
+          <select id="alarm-mode" aria-label="Alarm çalma şekli" style="width:100%;min-height:48px;margin:.5rem 0;background:#111;color:#fff;border:1px solid #777;border-radius:.5rem;padding:.6rem">
+            <option value="once">Bir kez çalsın</option>
+            <option value="three">3 kez çalsın</option>
+            <option value="continuous">Aralıksız çalsın</option>
+            <option value="60">1 dakika çalsın</option>
+            <option value="120">2 dakika çalsın</option>
+            <option value="300">5 dakika çalsın</option>
+            <option value="600">10 dakika çalsın</option>
+          </select>
+          <div class="tool-controls"><button id="set-alarm" type="button">Alarm kur</button><button id="test-alarm" type="button">Alarmı test et</button><button id="clear-alarm" type="button">Alarmı sil</button></div>
           <p id="alarm-status" class="status" aria-live="polite"></p>
         </article>
       </div>
@@ -402,7 +411,7 @@
     const bagKey = "afet-rehberi-bag-v1";
     const byId = id => document.getElementById(id);
     let lang = "tr", audio = null, whistleTimer = 0, whistleActive = false, whistleOscillator = null, cprTimer = 0, breathTimer = 0, flashTimer = 0, flashIndex = 0;
-    let ageFilter = 0, categoryFilter = 0, recognition = null, deferredInstall = null, alarmTimer = 0;
+    let ageFilter = 0, categoryFilter = 0, recognition = null, deferredInstall = null, alarmTimer = 0, alarmSoundTimer = 0, alarmStopTimer = 0;
     const setText = (node, text) => { node.textContent = text; };
     const categoryKeys = ["all", "hazards", "conflict", "safety", "medical"];
     function renderFilters() {
@@ -588,7 +597,39 @@
       try { localStorage.removeItem(notesKey); setText(byId("notes-status"), "Notlar silindi."); }
       catch (error) { setText(byId("notes-status"), "Notlar silinemedi."); }
     });
+    function playAlarmSound(mode = "once") {
+      stopAlarmSound();
+      getAudio().then(() => {
+        const startPulse = () => {
+          tone(880, .22, .38);
+          setTimeout(() => tone(660, .22, .38), 260);
+        };
+        startPulse();
+        if (mode === "once") return;
+        if (mode === "three") {
+          let count = 1;
+          alarmSoundTimer = setInterval(() => {
+            if (count >= 3) { stopAlarmSound(); return; }
+            startPulse(); count++;
+          }, 1800);
+          return;
+        }
+        const duration = mode === "continuous" ? 0 : Number(mode) * 1000;
+        alarmSoundTimer = setInterval(startPulse, 1800);
+        if (duration > 0) {
+          alarmStopTimer = setTimeout(stopAlarmSound, duration);
+        }
+      }).catch(error => setText(byId("alarm-status"), error.message));
+    }
+    function stopAlarmSound() {
+      clearInterval(alarmSoundTimer);
+      clearTimeout(alarmStopTimer);
+      alarmSoundTimer = 0;
+      alarmStopTimer = 0;
+    }
     function fireAlarm() {
+      const mode = byId("alarm-mode").value || "once";
+      playAlarmSound(mode);
       try {
         if ("Notification" in window && Notification.permission === "granted") {
           new Notification("Afet Rehberi · Alarm", {body:"Kurulan kişisel alarm zamanı geldi.", tag:"afet-rehberi-alarm"});
@@ -604,6 +645,7 @@
       if (delay > 2147483647) { setText(byId("alarm-status"), "Alarm en fazla 24,8 gün sonrasına kurulabilir."); return; }
       alarmTimer = setTimeout(fireAlarm, delay);
       try { localStorage.setItem("afet-rehberi-alarm-v1", String(timestamp)); } catch (error) { console.warn("Could not save alarm", error); }
+      try { localStorage.setItem("afet-rehberi-alarm-mode-v1", byId("alarm-mode").value); } catch (error) { console.warn("Could not save alarm mode", error); }
       setText(byId("alarm-status"), "Alarm kuruldu.");
     }
     byId("set-alarm").addEventListener("click", async () => {
@@ -616,12 +658,27 @@
     });
     byId("clear-alarm").addEventListener("click", () => {
       clearTimeout(alarmTimer); alarmTimer = 0;
-      try { localStorage.removeItem("afet-rehberi-alarm-v1"); } catch (error) { console.warn("Could not clear alarm", error); }
+      stopAlarmSound();
+      try {
+        localStorage.removeItem("afet-rehberi-alarm-v1");
+        localStorage.removeItem("afet-rehberi-alarm-mode-v1");
+      } catch (error) { console.warn("Could not clear alarm", error); }
       byId("alarm-time").value = "";
+      byId("alarm-mode").value = "once";
       setText(byId("alarm-status"), "Alarm silindi.");
+    });
+    byId("test-alarm").addEventListener("click", () => {
+      playAlarmSound(byId("alarm-mode").value);
+      setText(byId("alarm-status"), "Alarm sesi test ediliyor.");
+      if ("Notification" in window && Notification.permission === "granted") {
+        try { new Notification("Afet Rehberi · Alarm testi", {body:"Alarm sesi ve bildirim aktif.", tag:"afet-rehberi-test"}); }
+        catch (error) { console.warn("Could not show test notification", error); }
+      }
     });
     try {
       const savedAlarm = Number(localStorage.getItem("afet-rehberi-alarm-v1") || 0);
+      const savedMode = localStorage.getItem("afet-rehberi-alarm-mode-v1");
+      if (savedMode) byId("alarm-mode").value = savedMode;
       if (savedAlarm > 0) {
         const date = new Date(savedAlarm);
         byId("alarm-time").value = new Date(savedAlarm - date.getTimezoneOffset() * 60000).toISOString().slice(0,16);
