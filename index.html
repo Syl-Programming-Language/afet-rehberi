@@ -74,7 +74,7 @@
       <div class="tools">
         <article class="tool">
           <h3 data-i="whistleTitle">Enkaz düdüğü — SOS</h3><p data-i="whistleDesc">3500 Hz sesli SOS sinyali. Sesi aç; işitme duyusuna zarar verebilir. Durdurmak için düğmeye tekrar bas.</p>
-          <div class="tool-controls"><select id="whistle-mode" aria-label="Düdük modu"><option value="sos">SOS</option><option value="continuous">Kesintisiz</option></select><button id="whistle" data-i="whistleStart">Düdüğü başlat</button></div><p id="whistle-status" class="status" aria-live="polite"></p>
+          <div class="tool-controls"><select id="whistle-mode" aria-label="Düdük modu"><option value="sos">SOS</option><option value="continuous">Kesintisiz</option><option value="voice">Sesli imdat + SOS</option></select><button id="whistle" data-i="whistleStart">Düdüğü başlat</button></div><p id="whistle-status" class="status" aria-live="polite"></p>
         </article>
         <article class="tool">
           <h3 data-i="flashTitle">Acil durum feneri — SOS</h3><p data-i="flashDesc">Ekranda SOS ışık dizisi gösterir. Tarayıcı ekran donanımının parlaklığını değiştiremez; gerekirse cihaz parlaklığını kendin artır. Durdurmak için düğmeye bas.</p>
@@ -269,7 +269,13 @@
       ja:{manifesto:"人類のための普遍的な公共サービスです。完全無料・広告なし・個人データを収集せず、軽量設計で古い端末や低性能端末でも利用できます。基本ガイドはオフラインで使えます。",voicePrivacy:"音声検索はボタンを押したときだけ開始します。ブラウザーの音声認識サービスは端末外で音声を処理する場合があります。このアプリは録音や音声送信をしません。プライバシーを重視する場合は文字検索をご利用ください。",privacyNote:"このサイトはアクセス解析、広告、追跡 Cookie、サーバー送信フォームを使用しません。言語設定と防災バッグのチェックのみ端末の localStorage に保存されます。ブラウザー設定から削除できます。",voice:"音声検索",voiceStart:"話してください。自動で検索します。",voiceListening:"聞き取り中…",voiceUnsupported:"このブラウザーは音声検索に対応していません。文字検索をご利用ください。",voiceError:"音声を認識できないか、マイクの許可がありません。文字検索をご利用ください。",voiceFailed:"音声検索を開始できませんでした。",ageLabel:"年齢層",categoryLabel:"カテゴリ",ages:["すべて","乳児（0–1歳）","子ども（1–12歳）","成人","高齢者 / 障害のある方"],categories:["すべて","自然災害","紛争・爆発","身の安全","応急手当"],ageNotes:["年齢層により CPR と窒息時の注意が変わります。年齢に適した訓練と緊急オペレーターの指示を優先してください。","乳児にハイムリック法や腹部突き上げを行わないでください。乳児の CPR と窒息対応は異なります。訓練がなければ緊急オペレーターに従い、乳児を一人にしないでください。","子どもの CPR と窒息対応は年齢や体格で異なります。訓練とオペレーターの指示に従い、薬や避難計画には責任ある大人を含めてください。","成人の CPR と窒息対応は訓練の範囲で行い、緊急サービスに連絡してください。AED があれば音声指示に従ってください。","移動、聴覚、視覚、認知、服薬のニーズに合わせて避難を計画し、必要なら信頼できる支援者を決めてください。オペレーターの指示に従ってください。"]}
     };
     const whistleModes = {
-      tr:["Düdük modu","SOS","Kesintisiz"],en:["Whistle mode","SOS","Continuous"],ar:["وضع الصافرة","SOS","مستمر"],es:["Modo de silbato","SOS","Continuo"],pt:["Modo do apito","SOS","Contínuo"],ru:["Режим свистка","SOS","Непрерывный"],zh:["哨声模式","SOS","连续"],de:["Pfeifenmodus","SOS","Dauerton"],fr:["Mode sifflet","SOS","Continu"],ja:["ホイッスルモード","SOS","連続"]
+      tr:["Düdük modu","SOS","Kesintisiz","Sesli imdat + SOS"],en:["Whistle mode","SOS","Continuous","Voice call + SOS"],ar:["وضع الصافرة","SOS","مستمر","نداء صوتي + SOS"],es:["Modo de silbato","SOS","Continuo","Llamada de voz + SOS"],pt:["Modo do apito","SOS","Contínuo","Pedido de voz + SOS"],ru:["Режим свистка","SOS","Непрерывный","Голосовой сигнал + SOS"],zh:["哨声模式","SOS","连续","语音求救 + SOS"],de:["Pfeifenmodus","SOS","Dauerton","Sprachruf + SOS"],fr:["Mode sifflet","SOS","Continu","Appel vocal + SOS"],ja:["ホイッスルモード","SOS","連続","音声救助 + SOS"]
+    };
+    const spokenCalls = {
+      tr:"İmdat! Buradayım! Kurtarın!",en:"Help! I am here! Please rescue me!",ar:"النجدة! أنا هنا! أنقذوني!",es:"¡Socorro! ¡Estoy aquí! ¡Ayúdenme!",pt:"Socorro! Estou aqui! Ajudem-me!",ru:"Помогите! Я здесь! Спасите!",zh:"救命！我在这里！请救我！",de:"Hilfe! Ich bin hier! Retten Sie mich!",fr:"À l'aide ! Je suis ici ! Secourez-moi !",ja:"助けて！ここにいます！救助してください！"
+    };
+    const speechUnavailable = {
+      tr:"Sesli çağrı desteklenmiyor; SOS sinyali çalışıyor.",en:"Spoken calls are unavailable; SOS is active.",ar:"النداء الصوتي غير متاح؛ إشارة SOS تعمل.",es:"La llamada de voz no está disponible; SOS está activo.",pt:"A chamada de voz não está disponível; SOS está ativo.",ru:"Голосовой вызов недоступен; сигнал SOS работает.",zh:"语音求救不可用；SOS 信号仍在运行。",de:"Sprachruf nicht verfügbar; SOS läuft.",fr:"Appel vocal indisponible ; le SOS fonctionne.",ja:"音声通話は利用できません。SOS信号は動作中です。"
     };
     const crisisCards = {
       tr:[["hazards","Fırtına, çığ ve aşırı hava","Resmî uyarıları izle; çığ, taşkın ve devrilebilecek ağaçlardan uzaklaş. Sağlam bir kapalı yere geç, pencerelerden uzak dur. Hasarlı alanlara ve düşmüş enerji hatlarına yaklaşma."],["conflict","Bomba, hava saldırısı ve patlama","Siren veya resmî uyarıda en yakın sağlam kapalı sığınağa geç; pencerelerden, dış duvarlardan ve camlardan uzak dur. Patlama sonrası yangın, çökme veya ikinci tehlike olabileceğinden bölgeye yaklaşma. Şüpheli nesnelere dokunma; güvenliyse acil servisi ara ve resmî talimatları izle."],["conflict","Kimyasal / biyolojik tehlike","Şüpheli sızıntıya yaklaşma, maddeye dokunma veya koklamaya çalışma. Yetkililerin talimatına göre bölgeden uzaklaş ya da kapalı yerde kal. Maruz kaldıysan acil servisi ara ve operatörün talimatını izle."],["safety","Tehdit ve fiziksel güvenlik","Güvenli, kalabalık bir yere git; kişiyi takip etme veya yüzleşme. Güvenliyse yerel acil servisi ve güvendiğin kişiyi haberdar et. Acil tehlikede ülkenin acil hattını ara."],["safety","Kaçırılma ve alıkonulma","Panik yapma; ani karşı koyma, kaçma veya yüzleşme riski artırabilir. Güvenli fırsatta acil yardım al veya önceden belirlenmiş kişiye sinyal gönder. Konum, araç, kıyafet, ses ve zaman bilgisini sakla; güvende olduktan sonra kalabalık yere git ve acil hattı ara."],["safety","Cinsel taciz ve cinsel şantaj","Güvenli, kalabalık bir yere git. Acil risk varsa acil hattı ara. Mesajları, hesapları, tarihleri ve mekânları değiştirmeden sakla; delil silme veya düzenleme. Güvendiğin kişiyi ve resmi destek hattını ara. Yaralanma veya sağlık riski varsa sağlık kuruluşuna başvur."],["safety","Takip ve stalker tehditleri","Rutinleri ve seyahat saatlerini değiştir; yalnız kaldığın izole yerlerden kaçın. Hesapları ve konum paylaşımını koru. Takipçiyi yüzleştirme; kanıtları sakla, yetkililere bildir ve güvenli bir plan yap."],["safety","Dijital şantaj ve taciz","Yanıt verme, para gönderme veya özel içerik paylaşma. Mesajları, hesap adlarını ve tarihleri sakla; hesabını koru ve güvendiğin kişiyle veya yetkililerle paylaş. Acil tehditte yardım iste."],["medical","Zehirlenme ve hipotermi","Zehirlenme şüphesinde kusturma; acil servis veya zehir danışma hattını ara ve ambalajı sakla. Kişiyi rüzgardan koru, ıslak giysileri çıkar, kuru örtüyle sar. Bilinç değişikliği veya ağır durumda acil yardım al."]],
@@ -410,7 +416,7 @@
     const codes = Object.keys(locales);
     const bagKey = "afet-rehberi-bag-v1";
     const byId = id => document.getElementById(id);
-    let lang = "tr", audio = null, whistleTimer = 0, whistleActive = false, whistleOscillator = null, cprTimer = 0, breathTimer = 0, flashTimer = 0, flashIndex = 0;
+    let lang = "tr", audio = null, whistleTimer = 0, speechTimer = 0, whistleActive = false, whistleOscillator = null, cprTimer = 0, breathTimer = 0, flashTimer = 0, flashIndex = 0;
     let ageFilter = 0, categoryFilter = 0, recognition = null, deferredInstall = null, alarmTimer = 0, alarmSoundTimer = 0, alarmStopTimer = 0;
     const setText = (node, text) => { node.textContent = text; };
     const categoryKeys = ["all", "hazards", "conflict", "safety", "medical"];
@@ -517,7 +523,7 @@
       byId("voice-search").title = uiLabels[lang].voice;
       const whistleSelect = byId("whistle-mode"), modeLabels = whistleModes[lang];
       whistleSelect.setAttribute("aria-label", modeLabels[0]);
-      whistleSelect.options[0].textContent = modeLabels[1]; whistleSelect.options[1].textContent = modeLabels[2];
+      whistleSelect.options[0].textContent = modeLabels[1]; whistleSelect.options[1].textContent = modeLabels[2]; whistleSelect.options[2].textContent = modeLabels[3];
       whistleSelect.disabled = whistleActive;
       renderFilters();
       byId("whistle").textContent = whistleActive ? dict.whistleStop : dict.whistleStart;
@@ -708,7 +714,18 @@
       if (whistleTimer) clearInterval(whistleTimer);
       whistleTimer = 0;
       whistleActive = false;
+      if (speechTimer) clearInterval(speechTimer);
+      speechTimer = 0;
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
       if (whistleOscillator) { whistleOscillator.stop(); whistleOscillator.disconnect(); whistleOscillator = null; }
+    }
+    function speakForHelp() {
+      const utterance = new window.SpeechSynthesisUtterance(spokenCalls[lang]);
+      utterance.lang = {tr:"tr-TR",en:"en-US",ar:"ar-SA",es:"es-ES",pt:"pt-BR",ru:"ru-RU",zh:"zh-CN",de:"de-DE",fr:"fr-FR",ja:"ja-JP"}[lang];
+      utterance.rate = .9;
+      utterance.onerror = () => setText(byId("whistle-status"), speechUnavailable[lang]);
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(utterance);
     }
     byId("whistle").addEventListener("click", async () => {
       const dict = locales[lang];
@@ -726,9 +743,17 @@
           } else {
             let step = 0;
             whistleTimer = setInterval(() => { const on = [0,1,2,6,7,8,12,13,14].includes(step % 18); if (on) tone(3500, .13, .32); step++; }, 160);
+            const voiceMode = byId("whistle-mode").value === "voice";
+            const canSpeak = "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
+            if (voiceMode && canSpeak) {
+              speakForHelp();
+              speechTimer = setInterval(speakForHelp, 12000);
+            }
+            if (voiceMode && !canSpeak) setText(byId("whistle-status"), speechUnavailable[lang]);
             whistleActive = true;
           }
-          setText(byId("whistle-status"), dict.whistleOn);
+          if (byId("whistle-mode").value !== "voice" || ("speechSynthesis" in window && "SpeechSynthesisUtterance" in window))
+            setText(byId("whistle-status"), dict.whistleOn);
         } catch (error) { stopWhistle(); setText(byId("whistle-status"), error.message); }
       }
       byId("whistle-mode").disabled = whistleActive;

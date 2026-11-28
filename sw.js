@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE_NAME = "afet-rehberi-v6";
+const CACHE_NAME = "afet-rehberi-v7";
 const APP_FILES = ["./", "./index.html", "./manifest.json"];
 
 self.addEventListener("install", event => {

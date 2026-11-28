@@ -22,3 +22,4 @@
 - Replaced the Heimlich/choking diagram with a clearer adult back-position and upward-abdominal-pressure illustration.
 - Fixed personal alarms by adding audible Web Audio pulses, a test button, notification support and alarm-stop handling.
 - Added alarm modes for once, three pulses, continuous ringing and 1/2/5/10-minute durations.
+- Added multilingual spoken rescue calls alongside the SOS whistle, using the device's speech synthesis when available.

@@ -83,6 +83,9 @@ class GuideValidation(unittest.TestCase):
         self.assertIn('byId("voice-search").addEventListener("click"', self.html)
         self.assertIn("words.every(word => content.includes(word))", self.html)
         self.assertIn('value="continuous"', self.html)
+        self.assertIn('value="voice"', self.html)
+        self.assertIn("İmdat! Buradayım! Kurtarın!", self.html)
+        self.assertIn("speechSynthesis.speak(utterance)", self.html)
         self.assertIn('id="install-app"', self.html)
         self.assertIn('id="personal-notes"', self.html)
         self.assertIn('id="alarm-time"', self.html)
@@ -128,7 +131,7 @@ const assert = require("node:assert/strict");
 class Element {
   constructor(id = "") {
     this.id = id; this.children = []; this.attributes = {}; this.listeners = {};
-    this.dataset = {}; this.style = {}; this.options = [{}, {}]; this.value = "";
+    this.dataset = {}; this.style = {}; this.options = [{}, {}, {}]; this.value = "";
     this.classList = {add(){}, remove(){}, toggle(){}};
   }
   append(...nodes) { this.children.push(...nodes); }
