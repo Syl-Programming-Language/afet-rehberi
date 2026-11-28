@@ -70,6 +70,8 @@ class GuideValidation(unittest.TestCase):
         self.assertIn(f'"url":"{CANONICAL}"', self.html)
         self.assertEqual(self.html.count('hreflang="'), 11)
         self.assertIn('createElementNS("http://www.w3.org/2000/svg", "svg")', self.html)
+        self.assertIn("Yetişkin: kıskaçlar göğüs altı karın boşluğu", self.html)
+        self.assertIn("circle cx=\"137\" cy=\"75\"", self.html)
         for element_id in ("voice-search", "age-filters", "category-filters", "age-note"):
             self.assertIn(f'id="{element_id}"', self.html)
         self.assertIn("const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition", self.html)

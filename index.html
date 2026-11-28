@@ -459,7 +459,19 @@
         if (card.diagram) {
           const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
           svg.setAttribute("viewBox", "0 0 240 120"); svg.setAttribute("class", "diagram"); svg.setAttribute("role", "img"); svg.setAttribute("aria-label", card.title);
-          svg.innerHTML = '<rect width="240" height="120" rx="12" fill="#080808"/><circle cx="77" cy="27" r="13" fill="#ffd400"/><path d="M75 43v49M75 53l40 15 38-15M75 90l-23 23M75 90l25 23" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/><circle cx="158" cy="53" r="9" fill="#ff5b5b"/><path d="M131 73h26" stroke="#ffd400" stroke-width="7" stroke-linecap="round"/><path d="M181 44v24M169 56h24" stroke="#ff5b5b" stroke-width="4"/>';
+          svg.innerHTML =
+            '<rect width="240" height="120" rx="12" fill="#080808"/>' +
+            '<circle cx="82" cy="28" r="12" fill="#ffd400"/>' +
+            '<path d="M82 40c-8 12-10 31-7 48l18 19" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/>' +
+            '<path d="M75 50l35 13" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/>' +
+            '<path d="M75 107l-24 0M93 107l26 0" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/>' +
+            '<circle cx="158" cy="40" r="10" fill="#ffd400"/>' +
+            '<path d="M158 50l-2 31-24 21M156 81l25 21" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/>' +
+            '<path d="M132 68c11 1 22 7 29 15" fill="none" stroke="#ff5b5b" stroke-width="10" stroke-linecap="round"/>' +
+            '<circle cx="137" cy="75" r="7" fill="#ff5b5b"/>' +
+            '<path d="M137 65l-7-10M137 65l7-10" fill="none" stroke="#73e6a1" stroke-width="4" stroke-linecap="round"/>' +
+            '<path d="M111 48l8 8M111 48l-8 8" fill="none" stroke="#73e6a1" stroke-width="4" stroke-linecap="round"/>' +
+            '<text x="120" y="116" text-anchor="middle" fill="#c5c5c5" font-size="8" font-family="system-ui">Yetişkin: kıskaçlar göğüs altı karın boşluğu</text>';
           article.append(svg);
         }
         const body = document.createElement("p"); body.textContent = card.text;

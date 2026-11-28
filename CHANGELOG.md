@@ -19,3 +19,4 @@
 - Simplified high-risk instructions and clarified when to call emergency services; removed unsafe blanket advice such as infant abdominal thrusts, blind finger sweeps, improvised tourniquets, and moving/repositioning injuries.
 - Added safety notes for loud audio, screen brightness limitations, device capability, and professional emergency guidance.
 - Added validation tests for page structure, language dictionaries, JavaScript syntax, and PWA files.
+- Replaced the Heimlich/choking diagram with a clearer adult back-position and upward-abdominal-pressure illustration.
