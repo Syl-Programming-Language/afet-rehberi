@@ -73,6 +73,12 @@
       <h2 class="section-title" id="tools-title" data-i="toolsTitle">Çevrimdışı araçlar</h2>
       <div class="tools">
         <article class="tool">
+          <label id="audio-volume-label" for="audio-volume"><strong>Uygulama ses seviyesi</strong></label>
+          <input id="audio-volume" type="range" min="0" max="200" step="5" value="150" aria-label="Uygulama ses seviyesi" style="width:100%;min-height:44px;accent-color:#ffd400">
+          <output id="audio-volume-value" for="audio-volume">150%</output>
+          <p id="audio-volume-hint">Alarm, düdük ve CPR sesini ayarlar. Daha yüksek ses için cihazın medya sesini de yükselt; kulaklıkta dikkatli ol.</p>
+        </article>
+        <article class="tool">
           <h3 data-i="whistleTitle">Enkaz düdüğü — SOS</h3><p data-i="whistleDesc">3500 Hz sesli SOS sinyali. Sesi aç; işitme duyusuna zarar verebilir. Durdurmak için düğmeye tekrar bas.</p>
           <div class="tool-controls"><select id="whistle-mode" aria-label="Düdük modu"><option value="sos">SOS</option><option value="continuous">Kesintisiz</option><option value="voice">Sesli imdat + SOS</option></select><button id="whistle" data-i="whistleStart">Düdüğü başlat</button></div><p id="whistle-status" class="status" aria-live="polite"></p>
         </article>
@@ -268,6 +274,18 @@
       fr:{manifesto:"Un service public universel au bénéfice de l'humanité : entièrement gratuit, sans publicité ni collecte de données personnelles ; sa conception légère fonctionne aussi sur les anciens appareils peu puissants. Le guide essentiel fonctionne hors ligne.",voicePrivacy:"La recherche vocale démarre uniquement après votre appui. Le service de reconnaissance vocale du navigateur peut traiter l'audio hors de l'appareil ; cette application n'enregistre ni n'envoie l'audio. Utilisez la recherche écrite pour plus de confidentialité.",privacyNote:"Ce site n'utilise ni statistiques, ni publicité, ni cookies de suivi, ni formulaires envoyés à un serveur. Seuls la langue et les éléments cochés du kit sont enregistrés dans le localStorage de l'appareil ; effacez-les dans le navigateur.",voice:"Recherche vocale",voiceStart:"Parlez ; la recherche démarrera automatiquement.",voiceListening:"Écoute…",voiceUnsupported:"Ce navigateur ne prend pas en charge la recherche vocale. Utilisez la recherche écrite.",voiceError:"Voix non reconnue ou accès au micro refusé. Utilisez la recherche écrite.",voiceFailed:"Impossible de démarrer la recherche vocale.",ageLabel:"Groupe d'âge",categoryLabel:"Catégorie",ages:["Tous","Nourrisson (0–1)","Enfant (1–12)","Adulte","Personne âgée / handicap"],categories:["Tous","Catastrophes naturelles","Conflit et explosions","Sécurité personnelle","Premiers secours"],ageNotes:["Le groupe d'âge modifie les précautions concernant la RCP et l'étouffement. La formation adaptée et les consignes des secours priment.","Pas de Heimlich ni de poussées abdominales chez le nourrisson. La RCP et la réponse à l'étouffement diffèrent ; sans formation, suivez le régulateur. Ne laissez pas le nourrisson seul.","La RCP et la réponse à l'étouffement chez l'enfant dépendent de l'âge et de la corpulence. Suivez votre formation et les secours ; prévoyez un adulte responsable pour les médicaments et l'évacuation.","Chez l'adulte, appliquez uniquement votre formation en RCP et étouffement ; appelez les secours et suivez le DAE s'il est disponible.","Planifiez l'évacuation selon les besoins de mobilité, d'audition, de vision, de cognition ou de médicaments ; prévoyez une aide de confiance. Suivez les secours."]},
       ja:{manifesto:"人類のための普遍的な公共サービスです。完全無料・広告なし・個人データを収集せず、軽量設計で古い端末や低性能端末でも利用できます。基本ガイドはオフラインで使えます。",voicePrivacy:"音声検索はボタンを押したときだけ開始します。ブラウザーの音声認識サービスは端末外で音声を処理する場合があります。このアプリは録音や音声送信をしません。プライバシーを重視する場合は文字検索をご利用ください。",privacyNote:"このサイトはアクセス解析、広告、追跡 Cookie、サーバー送信フォームを使用しません。言語設定と防災バッグのチェックのみ端末の localStorage に保存されます。ブラウザー設定から削除できます。",voice:"音声検索",voiceStart:"話してください。自動で検索します。",voiceListening:"聞き取り中…",voiceUnsupported:"このブラウザーは音声検索に対応していません。文字検索をご利用ください。",voiceError:"音声を認識できないか、マイクの許可がありません。文字検索をご利用ください。",voiceFailed:"音声検索を開始できませんでした。",ageLabel:"年齢層",categoryLabel:"カテゴリ",ages:["すべて","乳児（0–1歳）","子ども（1–12歳）","成人","高齢者 / 障害のある方"],categories:["すべて","自然災害","紛争・爆発","身の安全","応急手当"],ageNotes:["年齢層により CPR と窒息時の注意が変わります。年齢に適した訓練と緊急オペレーターの指示を優先してください。","乳児にハイムリック法や腹部突き上げを行わないでください。乳児の CPR と窒息対応は異なります。訓練がなければ緊急オペレーターに従い、乳児を一人にしないでください。","子どもの CPR と窒息対応は年齢や体格で異なります。訓練とオペレーターの指示に従い、薬や避難計画には責任ある大人を含めてください。","成人の CPR と窒息対応は訓練の範囲で行い、緊急サービスに連絡してください。AED があれば音声指示に従ってください。","移動、聴覚、視覚、認知、服薬のニーズに合わせて避難を計画し、必要なら信頼できる支援者を決めてください。オペレーターの指示に従ってください。"]}
     };
+    const audioLabels = {
+      tr:["Uygulama ses seviyesi","Alarm, düdük ve CPR sesini ayarlar. Daha yüksek ses için cihazın medya sesini de yükselt; kulaklıkta dikkatli ol."],
+      en:["App sound level","Controls alarm, whistle and CPR sounds. Raise your device media volume for louder sound; use caution with headphones."],
+      ar:["مستوى صوت التطبيق","يتحكم بصوت التنبيه والصفارة والإنعاش. ارفع صوت الجهاز لزيادة العلو؛ واحذر عند استخدام السماعات."],
+      es:["Volumen de la aplicación","Controla alarmas, silbato y RCP. Sube también el volumen multimedia del dispositivo; ten cuidado con auriculares."],
+      pt:["Volume do aplicativo","Controla alarmes, apito e RCP. Aumente também o volume de mídia do dispositivo; tenha cuidado com fones."],
+      ru:["Громкость приложения","Регулирует звук будильника, свистка и СЛР. Для большей громкости увеличьте звук устройства; осторожно с наушниками."],
+      zh:["应用音量","调节闹钟、哨声和心肺复苏提示音。需要更大音量时也请调高设备媒体音量；使用耳机时注意。"],
+      de:["App-Lautstärke","Regelt Alarm, Pfeife und HLW-Töne. Für mehr Lautstärke auch die Medienlautstärke des Geräts erhöhen; Vorsicht mit Kopfhörern."],
+      fr:["Volume de l’application","Règle l’alarme, le sifflet et le rythme RCP. Augmentez aussi le volume multimédia de l’appareil ; prudence avec un casque."],
+      ja:["アプリの音量","アラーム、笛、CPR音を調整します。さらに大きくするには端末のメディア音量も上げてください。イヤホン使用時はご注意ください。"]
+    };
     const whistleModes = {
       tr:["Düdük modu","SOS","Kesintisiz","Sesli imdat + SOS"],en:["Whistle mode","SOS","Continuous","Voice call + SOS"],ar:["وضع الصافرة","SOS","مستمر","نداء صوتي + SOS"],es:["Modo de silbato","SOS","Continuo","Llamada de voz + SOS"],pt:["Modo do apito","SOS","Contínuo","Pedido de voz + SOS"],ru:["Режим свистка","SOS","Непрерывный","Голосовой сигнал + SOS"],zh:["哨声模式","SOS","连续","语音求救 + SOS"],de:["Pfeifenmodus","SOS","Dauerton","Sprachruf + SOS"],fr:["Mode sifflet","SOS","Continu","Appel vocal + SOS"],ja:["ホイッスルモード","SOS","連続","音声救助 + SOS"]
     };
@@ -416,7 +434,7 @@
     const codes = Object.keys(locales);
     const bagKey = "afet-rehberi-bag-v1";
     const byId = id => document.getElementById(id);
-    let lang = "tr", audio = null, whistleTimer = 0, speechTimer = 0, whistleActive = false, whistleOscillator = null, cprTimer = 0, breathTimer = 0, flashTimer = 0, flashIndex = 0;
+    let lang = "tr", audio = null, masterGain = null, audioVolume = 150, whistleTimer = 0, speechTimer = 0, whistleActive = false, whistleOscillator = null, cprTimer = 0, breathTimer = 0, flashTimer = 0, flashIndex = 0;
     let ageFilter = 0, categoryFilter = 0, recognition = null, deferredInstall = null, alarmTimer = 0, alarmSoundTimer = 0, alarmStopTimer = 0;
     const setText = (node, text) => { node.textContent = text; };
     const categoryKeys = ["all", "hazards", "conflict", "safety", "medical"];
@@ -521,6 +539,10 @@
       document.querySelectorAll("[data-i-placeholder]").forEach(node => { const key = node.dataset.iPlaceholder; if (dict[key]) node.placeholder = dict[key]; });
       byId("voice-search").setAttribute("aria-label", uiLabels[lang].voice);
       byId("voice-search").title = uiLabels[lang].voice;
+      byId("audio-volume-label").textContent = audioLabels[lang][0];
+      byId("audio-volume-label").setAttribute("aria-label", audioLabels[lang][0]);
+      byId("audio-volume").setAttribute("aria-label", audioLabels[lang][0]);
+      setText(byId("audio-volume-hint"), audioLabels[lang][1]);
       const whistleSelect = byId("whistle-mode"), modeLabels = whistleModes[lang];
       whistleSelect.setAttribute("aria-label", modeLabels[0]);
       whistleSelect.options[0].textContent = modeLabels[1]; whistleSelect.options[1].textContent = modeLabels[2]; whistleSelect.options[2].textContent = modeLabels[3];
@@ -701,14 +723,39 @@
       const AudioContext = window.AudioContext || window.webkitAudioContext;
       if (!AudioContext) throw new Error(locales[lang].audioUnsupported);
       if (!audio) audio = new AudioContext();
+      if (!masterGain) {
+        masterGain = audio.createGain();
+        masterGain.gain.value = audioVolume / 100;
+        masterGain.connect(audio.destination);
+      }
       return audio.resume().then(() => audio);
+    }
+    function setAudioVolume(value, save = true) {
+      const parsed = Number(value);
+      if (!Number.isFinite(parsed)) return;
+      audioVolume = Math.min(200, Math.max(0, parsed));
+      byId("audio-volume").value = String(audioVolume);
+      setText(byId("audio-volume-value"), `${audioVolume}%`);
+      if (masterGain) masterGain.gain.setTargetAtTime(audioVolume / 100, audio.currentTime, .02);
+      if (save) {
+        try { localStorage.setItem("afet-rehberi-audio-volume-v1", String(audioVolume)); }
+        catch (error) { console.warn("Could not save audio volume", error); }
+      }
+    }
+    byId("audio-volume").addEventListener("input", event => setAudioVolume(event.target.value));
+    try {
+      const savedVolume = localStorage.getItem("afet-rehberi-audio-volume-v1");
+      setAudioVolume(savedVolume === null ? 150 : savedVolume, false);
+    } catch (error) {
+      console.warn("Could not restore audio volume", error);
+      setAudioVolume(150, false);
     }
     function tone(frequency, duration = .12, volume = .22) {
       if (!audio) return;
       const oscillator = audio.createOscillator(), gain = audio.createGain();
       oscillator.type = "sine"; oscillator.frequency.value = frequency;
       gain.gain.setValueAtTime(volume, audio.currentTime); gain.gain.exponentialRampToValueAtTime(.001, audio.currentTime + duration);
-      oscillator.connect(gain); gain.connect(audio.destination); oscillator.start(); oscillator.stop(audio.currentTime + duration);
+      oscillator.connect(gain); gain.connect(masterGain); oscillator.start(); oscillator.stop(audio.currentTime + duration);
     }
     function stopWhistle() {
       if (whistleTimer) clearInterval(whistleTimer);
@@ -723,6 +770,7 @@
       const utterance = new window.SpeechSynthesisUtterance(spokenCalls[lang]);
       utterance.lang = {tr:"tr-TR",en:"en-US",ar:"ar-SA",es:"es-ES",pt:"pt-BR",ru:"ru-RU",zh:"zh-CN",de:"de-DE",fr:"fr-FR",ja:"ja-JP"}[lang];
       utterance.rate = .9;
+      utterance.volume = Math.min(1, audioVolume / 100);
       utterance.onerror = () => setText(byId("whistle-status"), speechUnavailable[lang]);
       window.speechSynthesis.cancel();
       window.speechSynthesis.speak(utterance);
@@ -737,8 +785,8 @@
             whistleOscillator = audio.createOscillator();
             const gain = audio.createGain();
             whistleOscillator.type = "sine"; whistleOscillator.frequency.value = 3500;
-            gain.gain.setValueAtTime(.12, audio.currentTime);
-            whistleOscillator.connect(gain); gain.connect(audio.destination); whistleOscillator.start();
+            gain.gain.setValueAtTime(.3, audio.currentTime);
+            whistleOscillator.connect(gain); gain.connect(masterGain); whistleOscillator.start();
             whistleActive = true;
           } else {
             let step = 0;

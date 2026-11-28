@@ -20,6 +20,8 @@ Doğal afetler, mağara veya kapalı alanda mahsur kalma, ormanda veya açık de
 
 Enkaz düdüğünde “Sesli imdat + SOS” modu, seçili dilde kısa yardım çağrısını cihazın konuşma senteziyle aralıklı olarak okurken SOS tonunu da çalar. Bu özellik tarayıcı ve cihazda ilgili dilin ses desteğinin bulunmasına bağlıdır; bazı cihazlarda konuşma sentezi çevrimdışı çalışmayabilir veya cihazın konuşma motoru çevrimiçi hizmet kullanabilir. Site ses kaydetmez; destek yoksa SOS tonu çalışmaya devam eder.
 
+Alarm, enkaz düdüğü ve CPR ritmi için 0–200% uygulama ses seviyesi ayarı vardır ve tercih cihazda saklanır. Tarayıcı ve işletim sistemi ses sınırları uygulamanın kontrolü dışındadır; gerektiğinde cihazın medya sesini de yükselt. Yüksek ses ve kulaklık kullanımı işitmeye zarar verebilir.
+
 Telefon ve masaüstü tarayıcılarından PWA “Kur” düğmesini veya tarayıcının “Ana ekrana ekle” seçeneğini kullanarak uygulamayı doğrudan cihazına ekleyebilirsin. Kişisel acil notlar ve alarm yalnızca bu cihazın yerel depolamasında tutulur; alarm bildirimleri tarayıcı açıkken çalışır ve bildirim izni gerektirir. Alarmı bir kez, üç kez, aralıksız veya 1/2/5/10 dakika olarak ayarlayabilirsin.
 
 ## Gizlilik ve güvenlik

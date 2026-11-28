@@ -86,6 +86,9 @@ class GuideValidation(unittest.TestCase):
         self.assertIn('value="voice"', self.html)
         self.assertIn("İmdat! Buradayım! Kurtarın!", self.html)
         self.assertIn("speechSynthesis.speak(utterance)", self.html)
+        self.assertIn('id="audio-volume"', self.html)
+        self.assertIn('max="200"', self.html)
+        self.assertIn("masterGain.gain.setTargetAtTime(audioVolume / 100", self.html)
         self.assertIn('id="install-app"', self.html)
         self.assertIn('id="personal-notes"', self.html)
         self.assertIn('id="alarm-time"', self.html)
@@ -170,6 +173,10 @@ global.window = {
         checks = r"""
 const byId = id => document.getElementById(id);
 assert.ok(byId("cards").children.length >= 25, "all response modules render");
+byId("audio-volume").value = "200";
+byId("audio-volume").listeners.input({target:byId("audio-volume")});
+assert.equal(byId("audio-volume-value").textContent, "200%",
+  "audio slider updates the displayed level");
 byId("search").value = "çocuk boğulma";
 byId("search").listeners.input({target:byId("search")});
 assert.equal(byId("cards").children.length, 1,

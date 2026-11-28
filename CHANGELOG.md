@@ -23,3 +23,4 @@
 - Fixed personal alarms by adding audible Web Audio pulses, a test button, notification support and alarm-stop handling.
 - Added alarm modes for once, three pulses, continuous ringing and 1/2/5/10-minute durations.
 - Added multilingual spoken rescue calls alongside the SOS whistle, using the device's speech synthesis when available.
+- Added a persistent 0–200% app volume control for alarms, the rescue whistle, and CPR pacing sounds.
