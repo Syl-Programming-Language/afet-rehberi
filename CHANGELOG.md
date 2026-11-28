@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- Added the public-service manifesto, local-only privacy details, and an explicit browser speech-recognition privacy notice.
+- Added opt-in voice search, five age-group filters, and topic tabs for hazards, conflict, personal safety, and first aid.
+- Added six translated safety modules in all 10 languages, including civilian shelter guidance, digital extortion response, poisoning, and hypothermia.
+- Added SOS and continuous-tone rescue-whistle modes and refreshed the PWA cache version.
+- Expanded validation for the translated crisis modules and new search/filter controls.
+
 ## 1.0.0
 
 - Added a standalone, offline-capable disaster and basic first-aid guide in 10 languages, including Arabic RTL.

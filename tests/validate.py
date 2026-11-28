@@ -70,6 +70,17 @@ class GuideValidation(unittest.TestCase):
         self.assertIn(f'"url":"{CANONICAL}"', self.html)
         self.assertEqual(self.html.count('hreflang="'), 11)
         self.assertIn('createElementNS("http://www.w3.org/2000/svg", "svg")', self.html)
+        for element_id in ("voice-search", "age-filters", "category-filters", "age-note"):
+            self.assertIn(f'id="{element_id}"', self.html)
+        self.assertIn("const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition", self.html)
+        self.assertIn("const crisisCards = {", self.html)
+        self.assertIn("const uiLabels = {", self.html)
+        self.assertIn("İnsanlık yararına", self.html)
+        self.assertIn("voicePrivacy", self.html)
+        self.assertIn("localStorage", self.html)
+        self.assertIn('byId("voice-search").addEventListener("click"', self.html)
+        self.assertIn("words.every(word => content.includes(word))", self.html)
+        self.assertIn('value="continuous"', self.html)
 
     def test_javascript_syntax(self) -> None:
         scripts = [body for attrs, body in self.parser.scripts if attrs.get("type") != "application/ld+json"]
@@ -89,6 +100,94 @@ class GuideValidation(unittest.TestCase):
                 )
             self.assertEqual(result.returncode, 0, result.stderr)
 
+    def test_search_filters_and_voice_result_interactions(self) -> None:
+        node = shutil.which("node")
+        if node is None:
+            self.skipTest("Node.js is unavailable; interaction test skipped")
+        app_script = next(
+            body for attrs, body in self.parser.scripts
+            if attrs.get("type") != "application/ld+json"
+        )
+        harness = r"""
+const assert = require("node:assert/strict");
+class Element {
+  constructor(id = "") {
+    this.id = id; this.children = []; this.attributes = {}; this.listeners = {};
+    this.dataset = {}; this.style = {}; this.options = [{}, {}]; this.value = "";
+    this.classList = {add(){}, remove(){}, toggle(){}};
+  }
+  append(...nodes) { this.children.push(...nodes); }
+  replaceChildren(...nodes) { this.children = nodes; }
+  setAttribute(name, value) { this.attributes[name] = value; }
+  addEventListener(name, callback) { this.listeners[name] = callback; }
+  remove() {}
+  querySelectorAll() { return []; }
+}
+const elements = new Map();
+global.document = {
+  documentElement: new Element("html"),
+  body: new Element("body"),
+  getElementById(id) {
+    if (!elements.has(id)) elements.set(id, new Element(id));
+    return elements.get(id);
+  },
+  createElement() { return new Element(); },
+  createElementNS() { return new Element(); },
+  querySelectorAll() { return []; }
+};
+Object.defineProperty(globalThis, "navigator", {
+  value:{language:"tr-TR"}, configurable:true
+});
+global.location = {protocol:"file:"};
+global.localStorage = {getItem(){return null;}, setItem(){}};
+global.window = {
+  SpeechRecognition: class {
+    constructor() { global.testRecognition = this; }
+    start() { if (this.onstart) this.onstart(); }
+    stop() { if (this.onend) this.onend(); }
+  }
+};
+"""
+        checks = r"""
+const byId = id => document.getElementById(id);
+assert.equal(byId("cards").children.length, 15, "all response modules render");
+byId("search").value = "çocuk boğulma";
+byId("search").listeners.input({target:byId("search")});
+assert.equal(byId("cards").children.length, 1,
+  "multiword choking search finds one relevant card; got " +
+  JSON.stringify(byId("cards").children.map(card => card.children[1].textContent)));
+assert.match(byId("cards").children[0].children[1].textContent, /Heimlich/);
+byId("search").value = "";
+byId("search").listeners.input({target:byId("search")});
+byId("age-filters").children[1].listeners.click();
+byId("category-filters").children[4].listeners.click();
+byId("search").value = "CPR";
+byId("search").listeners.input({target:byId("search")});
+assert.ok(byId("cards").children.length > 0, "medical category retains CPR guidance");
+assert.ok(byId("cards").children.every(card =>
+  card.children.some(child => child.className === "age-guidance")
+), "infant-specific cautions accompany age-sensitive cards");
+byId("search").value = "";
+byId("category-filters").children[0].listeners.click();
+byId("voice-search").listeners.click();
+testRecognition.onresult({results:[[{transcript:"bomba"}]]});
+assert.equal(byId("search").value, "bomba");
+assert.equal(byId("cards").children.length, 1, "voice transcript filters relevant card");
+assert.match(byId("cards").children[0].children[1].textContent, /Bomba/);
+"""
+        with tempfile.NamedTemporaryFile("w", suffix=".js", encoding="utf-8") as script:
+            script.write(harness)
+            script.write(app_script)
+            script.write(checks)
+            script.flush()
+            result = subprocess.run(
+                [node, script.name],
+                check=False,
+                capture_output=True,
+                text=True,
+            )
+        self.assertEqual(result.returncode, 0, result.stderr)
+
     def test_all_ten_language_dictionaries(self) -> None:
         blocks = re.split(r"(?m)^\s{6}([a-z]{2}): \{$", self.html.split("const locales = {", 1)[1].split(
             "\n    const flashLimits", 1
@@ -103,6 +202,32 @@ class GuideValidation(unittest.TestCase):
                 self.assertIn("items:", block)
                 self.assertEqual(len(re.findall(r"(?m)^\s{8,}\[\"", block)), 9, "Expected nine response cards")
                 self.assertEqual(len(re.findall(r"\"[^\"]+\"", block.split("items:[", 1)[1].split("],", 1)[0])), 11)
+
+    def test_crisis_modules_and_filter_labels_cover_all_languages(self) -> None:
+        ui_block = self.html.split("const uiLabels = {", 1)[1].split(
+            "\n    const crisisCards", 1
+        )[0]
+        crisis_block = self.html.split("const crisisCards = {", 1)[1].split(
+            "\n    const flashLimits", 1
+        )[0]
+        self.assertEqual(len(re.findall(r"ages:\[", ui_block)), len(LANGUAGES))
+        self.assertEqual(len(re.findall(r"categories:\[", ui_block)), len(LANGUAGES))
+        self.assertEqual(len(re.findall(r"ageNotes:\[", ui_block)), len(LANGUAGES))
+        self.assertIn("Bomba, hava saldırısı ve patlama", crisis_block)
+        self.assertIn("Heimlich — çocuk ve yetişkinde boğulma", self.html)
+        self.assertIn("digital blackmail", crisis_block.lower())
+        for language in LANGUAGES:
+            with self.subTest(language=language):
+                self.assertRegex(ui_block, rf"(?m)^\s+{language}:\{{")
+                match = re.search(
+                    rf"(?ms)^\s+{language}:\[(.*?)\](?:,\n|$)", crisis_block
+                )
+                self.assertIsNotNone(match, "Missing translated crisis modules")
+                self.assertEqual(
+                    len(re.findall(r'\["(?:hazards|conflict|safety|medical)"', match.group(1))),
+                    6,
+                    "Expected six translated crisis/medical modules",
+                )
 
     def test_pwa_files_and_offline_cache(self) -> None:
         manifest_path = ROOT / "manifest.json"

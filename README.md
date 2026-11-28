@@ -1,31 +1,35 @@
 # Afet Rehberi
 
-**GitHub About description:** Offline-first disaster preparedness and basic first-aid guide in 10 languages, with SOS and emergency tools.
+**İnsanlık yararına evrensel bir kamu hizmeti:** tamamen ücretsiz, reklamsız ve kişisel veri toplamayan bir rehber. Hafif arayüzü eski ve düşük donanımlı cihazları yormamayı, temel içeriği de internet olmadan sunmayı amaçlar.
+
+**GitHub About description:** Ücretsiz ve reklamsız, veri toplamayan, çevrimdışı çalışabilen 10 dilli afet hazırlığı ve güvenli temel ilk yardım rehberi.
 
 **Topics:** `disaster-preparedness` `first-aid` `offline` `pwa` `multilingual` `emergency` `github-pages`
 
-- **Live site:** https://syl-programming-language.github.io/afet-rehberi/
-- **Prepared by:** Mustafa SOYLU
-- **License:** MIT License
+- **Canlı site:** https://syl-programming-language.github.io/afet-rehberi/
+- **Hazırlayan:** Mustafa SOYLU
+- **Lisans:** MIT License
 
-## About
+## Proje hakkında
 
-Afet Rehberi is a mobile-first, OLED-black, multilingual guide for disaster readiness and basic first aid. Its interface, styles, guidance, illustrations, and tools are contained in [`index.html`](./index.html), which can be downloaded and opened locally without a network connection. The optional PWA install and first-visit offline cache use [`manifest.json`](./manifest.json) and [`sw.js`](./sw.js).
+Afet Rehberi, OLED siyahı temalı ve harici font, kütüphane, CSS, JavaScript veya görsel dosyası kullanmayan tek HTML sayfasıdır. Arayüz, stiller, rehber metinleri, çizimler ve araçlar [`index.html`](./index.html) içindedir; dosya indirilip ağ bağlantısı olmadan açılabilir. İsteğe bağlı PWA kurulumu ve ilk ziyaret sonrası çevrimdışı önbellek [`manifest.json`](./manifest.json) ve [`sw.js`](./sw.js) kullanır.
 
-Available languages: Turkish, English, Arabic (RTL), Spanish, Portuguese, Russian, Chinese, German, French, and Japanese. The language selector changes the interface and searchable cards immediately.
+Türkçe, İngilizce, Arapça (RTL), İspanyolca, Portekizce, Rusça, Çince, Almanca, Fransızca ve Japonca arayüz ve rehber içerikleri bulunur. Arama; konu kategorileri ve yaş grubu filtreleriyle kullanılabilir. Destekleyen tarayıcılarda mikrofonla arama, yalnızca kullanıcı düğmeye dokunduğunda başlar.
 
-The guide includes earthquake, flood, fire, landslide, CPR, bleeding, choking, burns, and fractures; SOS audio and screen signals; a CPR pace guide; a breathing exercise; and a locally stored emergency-kit checklist.
+Doğal afetler, çatışma ve patlama sırasında sivil korunma, kişisel güvenlik ve dijital tehditler, temel ilk yardım; SOS ses/ekran sinyali, CPR ritim sayacı, nefes egzersizi ve yerel afet çantası listesi yer alır. Mikrofonla konuşma tanıma tarayıcı hizmetince cihaz dışında işlenebilir; site sesi kaydetmez veya göndermez. Bu nedenle sesle arama isteğe bağlıdır ve yazılı arama çevrimdışı alternatiftir.
 
-## Safety
+## Gizlilik ve güvenlik
 
-Content is for general education and is not a substitute for professional training, emergency medical care, or official local instructions. Emergency numbers and recommended actions vary by location. Contact local emergency services when possible, follow the operator's directions, and do not enter a hazardous area. The audio and screen signals depend on device capabilities and are not guaranteed to alert rescuers.
+Site analiz, reklam, izleme çerezi veya sunucuya gönderilen form kullanmaz. Dil seçimi ve afet çantası işaretleri yalnızca cihazın `localStorage` alanında tutulur. Tarayıcıların ses tanıma sağlayıcıları kendi işleme yöntemlerini kullanabilir; bu site bu sağlayıcıların veri işleme biçimini denetleyemez.
 
-## Development and validation
+İçerik genel eğitim içindir; profesyonel eğitim, acil sağlık hizmeti veya yerel yetkililerin yönlendirmesinin yerini tutmaz. Acil numaralar ve öneriler bölgeye göre değişebilir. Mümkün olduğunda yerel acil servisi ara, operatörün talimatlarını izle ve tehlikeli alana girme. Cihazın ses/ekran sinyalleri kurtarıcıları uyaracağını garanti etmez.
 
-Run the built-in checks with:
+## Geliştirme ve doğrulama
+
+Yerleşik doğrulamaları çalıştır:
 
 ```sh
 python3 tests/validate.py
 ```
 
-The check validates the HTML structure and inline JavaScript syntax (when Node.js is available), translations, metadata, and PWA assets. GitHub Pages deployment is configured by [`.github/workflows/pages.yml`](./.github/workflows/pages.yml) for pushes to `main`. A repository administrator must enable **Settings → Pages → Build and deployment → Source: GitHub Actions** once; the workflow token cannot change this repository setting.
+Test; HTML yapısını, harici varlık kullanılmamasını, JavaScript sözdizimini (Node.js varsa), dil verilerini, güvenlik/gizlilik metinlerini, metaveriyi ve PWA dosyalarını denetler. GitHub Pages dağıtımı, `main` dalına gönderimlerde [`.github/workflows/pages.yml`](./.github/workflows/pages.yml) ile yapılandırılmıştır.
